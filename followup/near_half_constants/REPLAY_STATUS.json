@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "execution_environment": "Local Python standard library; both programs executed once after relocation from a different working directory.",
+  "executions": [
+    {
+      "program": "verify_constants.py",
+      "exit_code": 0,
+      "regenerated_output": "exact_constants.json",
+      "output_byte_identical_to_reviewed_result": true
+    },
+    {
+      "program": "independent_audit/independent_check.py",
+      "exit_code": 0,
+      "regenerated_output": "independent_audit/independent_results.json",
+      "output_byte_identical_to_reviewed_result": true
+    }
+  ],
+  "cross_checked_shared_fields": {
+    "A": "A",
+    "B": "B",
+    "J": "J",
+    "Delta": "Delta",
+    "j": "j",
+    "old_points": "v",
+    "gram_eta": "eta",
+    "star_fraction_p": "p",
+    "base_faces": "m",
+    "base_star": "t",
+    "active_tag_ground_K": "K",
+    "active_cutoff_b": "b",
+    "reciprocal_moment_error_upper": "moment_error_upper",
+    "seed_ground_d": "d",
+    "seed_maximum_face_h": "h",
+    "certificate_rank_q": "rank",
+    "completion_beta": "beta",
+    "completion_offset_c": "offset",
+    "maximum_face_additive_C": "C",
+    "sufficient_final_ground_n0": "n0"
+  },
+  "all_shared_fields_agree_as_exact_rationals": true,
+  "written_scope": "The real-epsilon theorem is established by written inequalities; exact replays check their arithmetic constants, not a continuous-parameter enumeration.",
+  "rank_limitation_review": "Independent finite-dimensional proof review; no numerical test used.",
+  "new_lean_theorem": false,
+  "workflow_changed": false,
+  "new_replays_run_by_original_ci": false,
+  "public_ci_result_claimed_for_this_supplement": false
+}

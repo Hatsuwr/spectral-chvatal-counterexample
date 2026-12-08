@@ -1,0 +1,107 @@
+{
+  "title": "Explicit quantitative near-half constants",
+  "reviewed_repository_base": "f034a006b1ab30cef19d1e56197fce444ab5fc64",
+  "inherited_public_exposition": "https://github.com/Hatsuwr/spectral-chvatal-counterexample/blob/f034a006b1ab30cef19d1e56197fce444ab5fc64/followup/dense_layers/RESEARCH_NOTE.md",
+  "source_files": {
+    "RESULTS.md": {
+      "reviewed_input_sha256": "49a9a1d05044c160e0fbfcee98549dcdfb5beb4e46018f5c71470e97c71d8eb8",
+      "public_file_sha256": "49a9a1d05044c160e0fbfcee98549dcdfb5beb4e46018f5c71470e97c71d8eb8",
+      "byte_identical": true
+    },
+    "verify_constants.py": {
+      "reviewed_input_sha256": "17ff54d2832ecd3c27ca2a80ea72f64685c83f6de3adc36bf963742d7dc1aa1a",
+      "public_file_sha256": "17ff54d2832ecd3c27ca2a80ea72f64685c83f6de3adc36bf963742d7dc1aa1a",
+      "byte_identical": true
+    },
+    "exact_constants.json": {
+      "reviewed_input_sha256": "6eaae3dd79188ba3e31aa8507015818984decf2f63eaef68ecffdeb836fd3f44",
+      "public_file_sha256": "6eaae3dd79188ba3e31aa8507015818984decf2f63eaef68ecffdeb836fd3f44",
+      "byte_identical": true
+    },
+    "LICENSES.md": {
+      "reviewed_input_sha256": "e0a2368a49b526851f25b955099267ebd8627ff912b314435d6c64146dd729f6",
+      "public_file_sha256": "e0a2368a49b526851f25b955099267ebd8627ff912b314435d6c64146dd729f6",
+      "byte_identical": true
+    },
+    "independent_audit/AUDIT.md": {
+      "reviewed_input_sha256": "e3bed8185b786c213976d3946d97bf837ab45eaab78016b60bdac3c8846de5d1",
+      "public_file_sha256": "e3bed8185b786c213976d3946d97bf837ab45eaab78016b60bdac3c8846de5d1",
+      "byte_identical": true
+    },
+    "independent_audit/independent_check.py": {
+      "reviewed_input_sha256": "8cecc46012d91e5c3265853dd736452563235e4b9c5e3b4cc228e7529934392d",
+      "public_file_sha256": "8cecc46012d91e5c3265853dd736452563235e4b9c5e3b4cc228e7529934392d",
+      "byte_identical": true
+    },
+    "independent_audit/independent_results.json": {
+      "reviewed_input_sha256": "d9c39208a097a0c4cce1f8dfd368797910b9f6cccaba026843bd5de9a1fde229",
+      "public_file_sha256": "d9c39208a097a0c4cce1f8dfd368797910b9f6cccaba026843bd5de9a1fde229",
+      "byte_identical": true
+    },
+    "README.md": {
+      "reviewed_input_sha256": "95d00a079e1b9ce631a6299282c63657d762da2f1b7e413c6d15f9c662014ac8",
+      "public_file_sha256": "e4bd4fe547c35803836da3540f4483f35c982cb5794f6f1589462619b050755c",
+      "byte_identical": false
+    },
+    "RESEARCH_NOTE.md": {
+      "reviewed_source": "RESULTS.md",
+      "reviewed_input_sha256": "49a9a1d05044c160e0fbfcee98549dcdfb5beb4e46018f5c71470e97c71d8eb8",
+      "public_file_sha256": "45812c51300c733006b70344fa71edc462489275c17e4a5083aabc427fd6a902",
+      "math_check": {
+        "inline_formulas": 107,
+        "display_formulas": 50,
+        "formula_bodies_byte_identical": true
+      }
+    },
+    "independent_audit/REVIEW.md": {
+      "reviewed_source": "independent_audit/AUDIT.md",
+      "reviewed_input_sha256": "e3bed8185b786c213976d3946d97bf837ab45eaab78016b60bdac3c8846de5d1",
+      "public_file_sha256": "5e566fa8c6c7202b198e790bf64ff9c3df141caf7e839bd0d43d40117a2fcaf0",
+      "math_check": {
+        "inline_formulas": 0,
+        "display_formulas": 22,
+        "formula_bodies_byte_identical": true
+      }
+    },
+    "RANK_LIMITATION.md": {
+      "reviewed_input_sha256": "b4342e55f7fec7eca2e0647b67018d86dceda2135640385e50a511ce8886cfb9",
+      "public_file_sha256": "a995e14d6e582748213f191577bff606e02622d3c4447700e7da61d73c4fe207",
+      "math_check": {
+        "inline_formulas": 45,
+        "display_formulas": 9,
+        "formula_bodies_byte_identical": true
+      },
+      "editorial_changes": "GitHub math delimiters; direct license and independent-review links."
+    },
+    "independent_audit/RANK_REVIEW.md": {
+      "public_file_sha256": "4035b6bb0b580b2e3ad8de9484ea1cd39f513c80d607dc653155d010a4d3bddc",
+      "scope": "Separate proof review of the singleton projection, residual mass, and leading rank coefficient; no numerical test."
+    }
+  },
+  "historical_source_labels": {
+    "publication_research/github_dense_layers_candidate/repository/followup/dense_layers/BACKGROUND.md": {
+      "public_relative_path": "../dense_layers/BACKGROUND.md",
+      "immutable_public_url": "https://github.com/Hatsuwr/spectral-chvatal-counterexample/blob/f034a006b1ab30cef19d1e56197fce444ab5fc64/followup/dense_layers/BACKGROUND.md",
+      "sha256": "ef0e8841bcb2e357c21312583a7415e665970a0629b0da78d10794ee91055620"
+    },
+    "publication_research/github_dense_layers_candidate/repository/followup/dense_layers/primary/RESULTS.md": {
+      "public_relative_path": "../dense_layers/primary/RESULTS.md",
+      "immutable_public_url": "https://github.com/Hatsuwr/spectral-chvatal-counterexample/blob/f034a006b1ab30cef19d1e56197fce444ab5fc64/followup/dense_layers/primary/RESULTS.md",
+      "sha256": "4e5db4356c4becbc2e904f9cba63b35291d1004b20ec1b3cdad6ecfbf24b8b6e"
+    }
+  },
+  "public_prose_adaptations": [
+    "GitHub math delimiters; formula bodies preserved.",
+    "Direct relative and immutable public links replace ambiguous source labels in reader editions.",
+    "Assembly-status sentences removed from reader editions.",
+    "Repository-root commands, local replay coverage, and licensing stated explicitly."
+  ],
+  "reviewed_mathematical_source_and_audit": "Preserved byte-identically as RESULTS.md and independent_audit/AUDIT.md.",
+  "arithmetic_programs_and_recorded_results": "Byte-identical to independently reviewed inputs.",
+  "formal_scope": "Written proof plus exact finite arithmetic; outside the two existing Lean theorems.",
+  "ci_scope": "New replays are run locally, not by the repository's original CI workflow.",
+  "human_checking_and_understanding": "Some",
+  "research_prose_license": "CC BY 4.0",
+  "original_code_license": "MIT",
+  "credit": "Hatsuwr and contributors"
+}

@@ -2,6 +2,8 @@
 
 This repository contains Lean formalizations of explicit certificates on 92 ground elements and on 89 ground elements with split tags, together with exact-arithmetic checks for these examples and related constructions.
 
+Published paper: [Hexagon 2612.00756v1](https://hexagonmath.org/2612.00756v1).
+
 The target is **Conjecture H** in [Ellis, Filmus, and Friedgut, *Chvátal's conjecture: a proof from The Book*, Section 5](https://arxiv.org/html/2609.28404v3#S5): tightness of the optimized weighted Hoffman bound for disjointness graphs of hereditary families. The ordinary Chvátal theorem remains intact. This work does not resolve the separate inertia Conjecture I.
 
 ## Formal statements
@@ -44,6 +46,8 @@ The programs reconstruct base families, coordinate stars, Gram-vector entries, t
 Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside both Lean theorems; the 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
 
 A separate [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the two Lean statements and the original manuscript; its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
+
+The [quantitative near-half follow-up](followup/near_half_constants/README.md) makes the finite seed choice explicit: it gives a sufficient construction at density 49/100 and polynomial bounds on rank, additive face size, and the ground-size threshold as the density approaches one half. Its written proof and two local exact-arithmetic replays are outside the existing Lean statements and original CI workflow. These are sufficient construction costs, with no optimum or density-one-half endpoint claim.
 
 ## Lean reproduction
 
