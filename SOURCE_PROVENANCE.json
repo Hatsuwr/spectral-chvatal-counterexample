@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "proof_source_hash_manifest": "lean/SHA256SUMS",
+  "release_hash_manifest": "RELEASE_SHA256SUMS",
+  "proof_module_count": 20,
+  "lean_release": "4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "dependency_pins": "lean/dependency-pins.json",
+  "strongest_theorems": [
+    "SpectralH92.spectral_chvatal_prime_counterexample_92_real",
+    "SpectralH89.spectral_chvatal_prime_counterexample_89_real"
+  ],
+  "verification_scripts": {
+    "verification/audit_ring89_completion.py": "c91ac8ece7378a60f7db71517670a40e6f803f7e541b614ce7255d9e64b252be",
+    "verification/followup/full18_verify.py": "7cf105461f839702730d143cbb6c93b4782c2d8820044e6e0f47a1ea3554d9bf",
+    "verification/followup/verify.py": "cd2066e65b001fb9d62b8e091aa7ba455aa020440264ddf476438e78439ccf13",
+    "verification/followup/verify_91_full18.py": "5ad4052c51dcdf7f005f52bdc0853b4ec53a1b49c5fe1445c46603ee463f0226",
+    "verification/followup/verify_seven_base.py": "d5ea10d89bdc2d1300f4ec6fadd01c4a823416a46af9dc00bbe0b4c378fcf9ac",
+    "verification/verify_92.py": "dfa62873177ae32a74a1234817da21aedebbf0340f6c073a7b0aed8c29258a80",
+    "verification/verify_extensions.py": "4aeefc9c838b2631f51abf6fa70224e9e0ee9e77f3501bbe3e8734a85f73331c",
+    "verification/verify_ring89_completion.py": "7fc7aa47681bc9bb0d0bc8b22bd7d794bf3397393ebf18a19ee27dca8a630048",
+    "verification/verify_skeleton_extensions.py": "b26d2c1e1da53958bae1b47ce93d5e085a2d3db3ea7cb241525ca447cca897c5"
+  },
+  "verification_data": {
+    "verification/followup/full18_tangents.tsv": "ef0604315dda3385e8d9f32bb326ce7af055193eec5c9f76784c8753da96ad22"
+  },
+  "scope": "The two Lean theorems cover the 92-element and 89-element split-tag constructions. The cycle and follow-up constructions, weighted Hoffman transfer, rank statements and generalizations are outside those formal statements.",
+  "build_evidence": "The verification workflow records its exact source revision and retains the clean Lean build and axiom reports.",
+  "provenance": "PROVENANCE.md"
+}

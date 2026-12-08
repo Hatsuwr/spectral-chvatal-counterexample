@@ -1,0 +1,6 @@
+**/.lake/
+**/__pycache__/
+lean/build-logs/
+verification/independent_core_results.json
+verification/followup/seven_base_exact.json
+verification/followup/exact_result.json

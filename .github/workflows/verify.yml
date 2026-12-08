@@ -1,0 +1,63 @@
+name: Verify exact certificates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Verify the repository source manifest
+        run: sha256sum --check RELEASE_SHA256SUMS
+      - name: Verify source hashes and dependency pins
+        run: python3 lean/ci/check_pins.py
+      - name: Check the 92-element construction
+        run: python3 verification/verify_92.py
+      - name: Check the variants and finite inequalities
+        run: python3 verification/verify_extensions.py
+      - name: Check lower-layer and complete-pair extensions
+        run: python3 verification/verify_skeleton_extensions.py
+      - name: Check the improved cycle witness and partial 17-layer
+        run: python3 verification/verify_ring89_completion.py
+      - name: Independently audit integer vectors and cycle-layer counts
+        run: python3 verification/audit_ring89_completion.py
+      - name: Check the seven-point base and cutoff constants
+        run: python3 verification/followup/verify_seven_base.py
+      - name: Check full17, fixed-witness optimality, and the scoped full18 certificates
+        run: python3 verification/followup/verify.py
+      - name: Check the 91-element full rank-18 construction
+        run: python3 verification/followup/verify_91_full18.py
+
+  lean-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Obtain the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          LEAN_ARCHIVE="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --location --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            --output "$LEAN_ARCHIVE"
+          tar --zstd --extract --file "$LEAN_ARCHIVE" --directory "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile cleanly and audit axioms
+        run: bash lean/ci/check.sh
+      - name: Preserve build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-4.19-kernel-check
+          path: lean/build-logs/
+          if-no-files-found: ignore
