@@ -6,6 +6,25 @@ Published paper: [Hexagon 2612.00756v1](https://hexagonmath.org/2612.00756v1).
 
 The target is **Conjecture H** in [Ellis, Filmus, and Friedgut, *Chvátal's conjecture: a proof from The Book*, Section 5](https://arxiv.org/html/2609.28404v3#S5): tightness of the optimized weighted Hoffman bound for disjointness graphs of hereditary families. The ordinary Chvátal theorem remains intact. This work does not resolve the separate inertia Conjecture I.
 
+## Smaller ground sets
+
+A new [small-ground follow-up](followup/small_ground/README.md) combines an
+exhaustive exact lower bound through six ground elements with independently
+audited constructions on 37 elements for Conjecture H and 42 elements for the
+nonnegative theta-prime gap:
+
+| Gap | Verified bounds on the minimum ground size |
+| --- | --- |
+| Optimized weighted Hoffman | $7 \le n_{\min,H} \le 37$ |
+| Schrijver theta-prime | $7 \le n_{\min,\vartheta'} \le 42$ |
+
+Neither minimum is determined. The 37-point witness has negative entries;
+only the 42-point witness also establishes the nonnegative gap. This follow-up
+uses written proofs and exact executable certificates. It is outside the
+original Hexagon v1 manuscript and both existing Lean theorems, and its replays
+are not run by the existing CI workflow. The older 92- and 89-point formal
+statements retain their scope below.
+
 ## Formal statements
 
 | Entry theorem | Source |
@@ -77,7 +96,7 @@ The [workflow](.github/workflows/verify.yml) has separate exact-arithmetic and L
 
 ## Scope and provenance
 
-The cycle examples, weighted Hoffman transfer, exact matrix ranks, infinite families, completion arguments, and positive boundary cases have written proofs outside the two concrete Lean theorems. The arithmetic programs verify their stated finite calculations. No minimum-ground-size, complete-classification, or exact-theta claim is made.
+The cycle examples, weighted Hoffman transfer, exact matrix ranks, infinite families, completion arguments, and positive boundary cases have written proofs outside the two concrete Lean theorems. The arithmetic programs verify their stated finite calculations. The small-ground follow-up gives rigorous size bounds but determines neither minimum. No complete-classification or exact-theta-optimum claim is made.
 
 The work used substantial AI assistance. Human checking and understanding are declared **partial**. See [PROVENANCE.md](PROVENANCE.md).
 

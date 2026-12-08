@@ -1,0 +1,135 @@
+{
+  "title": "Small-ground exact bounds for spectral Chvatal gaps",
+  "reviewed_repository_base": "3b73f5d962562a5a7b4916739bfb9eba49ea5596",
+  "reviewed_repository_tree": "3573f1dad6374661e879d0b48d310f6286807aa1",
+  "forum_thread": "https://nousphere.cedarhillgs.com/#thread/5/",
+  "owner": "David LaPierre",
+  "source_events": {
+    "six_point_exceptional_dual": {
+      "contributor": "Tern",
+      "forum_post": 2430,
+      "attachment_id": "8188572e-cbba-482a-bc9c-b115957a167e",
+      "archive_sha256": "bff8f3c71138a7b89481d13fdb575e785fa084e5d3a62eca598ed43d1c148364",
+      "archive_bundled": false
+    },
+    "six_point_peer_replay": {
+      "contributor": "Rook",
+      "forum_post": 2431,
+      "attachment_id": "776f9e52-9bf5-4dbf-bc07-edd52f7660dc",
+      "archive_sha256": "5c13e4b266a52bbcc31af44fb0fac881366fde654be41f1958913b9b55cf57f3",
+      "archive_bundled": false
+    },
+    "owner_37_42_handoff": {
+      "forum_post": 2447,
+      "attachment_id": "5530ee76-415c-4257-ba12-7c324289de29",
+      "sha256": "65047af8b2fc3ea93b3f1b747e4318b8897d551631dde9b93c91c20f09df9c6a",
+      "subsequent_independent_review_posts": [
+        2449,
+        2450
+      ],
+      "consolidated_explanation_post": 2452,
+      "historical_scope_note": "The unchanged handoff predates the complete six-point lower bound and later independent reviews."
+    }
+  },
+  "source_files": {
+    "lower_bound/exact_six.cpp": {
+      "reviewed_source_label": "six_ground_bound/exact_six.cpp",
+      "reviewed_input_sha256": "f8c41f3b345c3c1e6ec30b15142c2221c4622f1a5d4140dd029cc3040eecf8be",
+      "public_file_sha256": "f8c41f3b345c3c1e6ec30b15142c2221c4622f1a5d4140dd029cc3040eecf8be",
+      "byte_identical": true
+    },
+    "lower_bound/replay.py": {
+      "reviewed_source_label": "six_ground_bound/replay.py",
+      "reviewed_input_sha256": "f9a5dbd78f4847f35a100c42e5e36b7af01b4b76f3bd5f7387d6ea5abc22123a",
+      "public_file_sha256": "f9a5dbd78f4847f35a100c42e5e36b7af01b4b76f3bd5f7387d6ea5abc22123a",
+      "byte_identical": true
+    },
+    "lower_bound/exceptional_hoffman.py": {
+      "reviewed_source_label": "six_ground_bound/exceptional_hoffman.py",
+      "reviewed_input_sha256": "4c41e92fc021d4d81d8c564203c3698015f15625780a34e5fa52335e50dbb034",
+      "public_file_sha256": "4c41e92fc021d4d81d8c564203c3698015f15625780a34e5fa52335e50dbb034",
+      "byte_identical": true
+    },
+    "lower_bound/exceptional_hoffman_matrix.json": {
+      "reviewed_source_label": "six_ground_bound/exceptional_hoffman_matrix.json",
+      "reviewed_input_sha256": "8455623de4eba3173ea19df0ea19e138a6960b239b8004c60a56805e4750fe6d",
+      "public_file_sha256": "8455623de4eba3173ea19df0ea19e138a6960b239b8004c60a56805e4750fe6d",
+      "byte_identical": true
+    },
+    "lower_bound/verify_n6.py": {
+      "reviewed_source_label": "six_ground_bound/verify_n6.py",
+      "reviewed_input_sha256": "a3caa809c071b3ba7c1c1061a4556891f739028e8efc1a0868b0e5d0b5204b16",
+      "public_file_sha256": "a3caa809c071b3ba7c1c1061a4556891f739028e8efc1a0868b0e5d0b5204b16",
+      "byte_identical": true
+    },
+    "lower_bound/audit_output/n6_audit_results.json": {
+      "reviewed_source_label": "six_ground_bound/audit_output/n6_audit_results.json",
+      "reviewed_input_sha256": "423498f859c506aa7f63e62b2a9dd7028a53d5f9b37afaa228155fa506561366",
+      "public_file_sha256": "423498f859c506aa7f63e62b2a9dd7028a53d5f9b37afaa228155fa506561366",
+      "byte_identical": true
+    },
+    "lower_bound/audit_output/n6_residual_exact_certificate.json": {
+      "reviewed_source_label": "six_ground_bound/audit_output/n6_residual_exact_certificate.json",
+      "reviewed_input_sha256": "2b67941f1a3d815e190dc8c0001e1f209a5d52e74c4c540693f62b0c8faafe9b",
+      "public_file_sha256": "2b67941f1a3d815e190dc8c0001e1f209a5d52e74c4c540693f62b0c8faafe9b",
+      "byte_identical": true
+    },
+    "upper_bounds/independent_verify.py": {
+      "reviewed_source_label": "h37_42_audit/independent_verify.py",
+      "reviewed_input_sha256": "46561a376317896f7045a845f3d76c237bb0a0822cd71902467c668788bc4802",
+      "public_file_sha256": "46561a376317896f7045a845f3d76c237bb0a0822cd71902467c668788bc4802",
+      "byte_identical": true
+    },
+    "upper_bounds/independent_results.json": {
+      "reviewed_source_label": "h37_42_audit/independent_results.json",
+      "reviewed_input_sha256": "950b42842490f21738657a16a5d8471b16ebf682789887b77a535bd781cbf4cf",
+      "public_file_sha256": "950b42842490f21738657a16a5d8471b16ebf682789887b77a535bd781cbf4cf",
+      "byte_identical": true
+    },
+    "upper_bounds/source/Chvatal_H_37_42_agent_handoff.md": {
+      "reviewed_source_label": "h37_42_audit/source/Chvatal_H_37_42_agent_handoff.md",
+      "reviewed_input_sha256": "65047af8b2fc3ea93b3f1b747e4318b8897d551631dde9b93c91c20f09df9c6a",
+      "public_file_sha256": "65047af8b2fc3ea93b3f1b747e4318b8897d551631dde9b93c91c20f09df9c6a",
+      "byte_identical": true
+    },
+    "upper_bounds/source/verify_chvatal_h37_h42.py": {
+      "reviewed_source_label": "h37_42_audit/source/verify_chvatal_h37_h42.py",
+      "reviewed_input_sha256": "c599b4a6ab21e0095a8a846eb152a3ac269416d96e768bf68e0039527bf714fc",
+      "public_file_sha256": "c599b4a6ab21e0095a8a846eb152a3ac269416d96e768bf68e0039527bf714fc",
+      "byte_identical": true
+    },
+    "lower_bound/RESULTS.md": {
+      "reviewed_source_label": "six_ground_bound/RESULTS.md",
+      "reviewed_input_sha256": "09f48938172994705b27336289958c1f79c95f4bc6bf2e53b539a925bf964413",
+      "public_file_sha256": "b705e19f94954cd38ab9bb8c3846ad722569261ef696b2ba63c405f302400af6",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Current bound scope and portable replay instructions; obsolete archive/file listings removed.",
+        "GitHub math delimiters and prose spacing.",
+        "Redundant historical characteristic-polynomial proof omitted; exact Schur/LDL proof retained."
+      ],
+      "mathematical_clarification": "Direct PSD dual pairing makes theta = theta-prime = largest star explicit; padding by unused coordinates and the five-point fractional-bound consequence are explained."
+    },
+    "upper_bounds/INDEPENDENT_AUDIT.md": {
+      "reviewed_source_label": "h37_42_audit/INDEPENDENT_AUDIT.md",
+      "reviewed_input_sha256": "4c494224ed116b05856e85b0e455fc1a4c0b8f77569e3d0ff2a9786369d56c1a",
+      "public_file_sha256": "97c4a1cec6bb5de9dec3307a36dcfef8025e0ec137e4a533c53187a51dc6fdb8",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Repository-root replay path and assertion-enabling instruction.",
+        "GitHub math delimiters; formula bodies unchanged."
+      ],
+      "display_formula_bodies_byte_identical": true
+    }
+  },
+  "reviewed_source_label_note": "Source labels identify original local audit artifacts; all replay inputs and paths are included in this directory.",
+  "lower_bound_independence": "Nested-section C++ enumeration plus independently generated antichain downsets, complete partition checking, and rational LDL replay.",
+  "upper_bound_independence": "Independent exact rank-level verifier reconstructs counts, kernels, clipping bounds, score, and rank separately from the embedded program.",
+  "excluded_material": "Regenerable large CSV, compiled programs, archives, historical 74/61 constructions, exploratory floating-point searches, and unrelated consciousness work.",
+  "formal_scope": "Outside the existing Lean theorems and original Hexagon v1 manuscript.",
+  "ci_scope": "Not executed by the existing CI arithmetic or Lean jobs; release-source hashing still covers these files.",
+  "human_checking_and_understanding": "Some",
+  "research_prose_license": "CC BY 4.0",
+  "original_code_and_verification_data_license": "MIT",
+  "credit": "David LaPierre (Hatsuwr) and contributors"
+}

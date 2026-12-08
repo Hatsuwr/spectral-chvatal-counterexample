@@ -1,0 +1,123 @@
+{
+  "verdict": "Both exact certificates independently verified",
+  "cases": [
+    {
+      "ground_elements": 37,
+      "old_points": 15,
+      "tag_points": 22,
+      "old_cutoff": 6,
+      "low_tag_cutoff": 11,
+      "high_tag_full_cutoff": 7,
+      "high_tag_boundary": 8,
+      "selected_full_orbits": 1733,
+      "available_full_orbits": 14520,
+      "excluded_short_period_words": 330,
+      "old_low_faces": 9949,
+      "old_high_faces": 22819,
+      "old_low_star": 3473,
+      "old_high_star": 12911,
+      "tag_low_faces": 2449868,
+      "tag_high_faces": 318726,
+      "tag_low_star": 1048576,
+      "tag_high_star": 96024,
+      "faces_including_empty": 31646745326,
+      "nonempty_graph_vertices": 31646745325,
+      "old_star": 12623462950,
+      "tag_star": 12623454280,
+      "star_difference": 8670,
+      "star_difference_increment_per_boundary_orbit": 101490,
+      "w": "25",
+      "v": "1/26",
+      "s": "25/26",
+      "entrywise_nonnegative": false,
+      "active_rank_types": 138,
+      "unordered_rank_pairs": 9591,
+      "rank_pairs_admitting_disjoint_faces": 5215,
+      "rank_pairs_with_negative_formal_minimum": 330,
+      "negative_example": {
+        "types": [
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        "old_overlap": 1,
+        "tag_overlap": 0,
+        "normalized_unscaled_kernel": "-9715/2401"
+      },
+      "clipped_rank_types": 0,
+      "clipping_bounds": {},
+      "exact_gram_rank": 36,
+      "maximum_face_size": 23,
+      "score_numerator": "12680237026619562459568526616258809869913556063311880223722544446345002460319551291047229156452693689839441175805538111846868176403679",
+      "score_denominator": "1004481213911026914483369065228842629220344572210462575406362565089982256534914429059961041986581199175875028502159852890920",
+      "certified_absolute_margin": 200000,
+      "exact_excess_interval": [
+        "204721442115/10^6",
+        "204721442116/10^6"
+      ],
+      "absolute_margin_decimal_display_only": 204721.4421153155,
+      "relative_margin_decimal_display_only": 1.6217534200099623e-05
+    },
+    {
+      "ground_elements": 42,
+      "old_points": 13,
+      "tag_points": 29,
+      "old_cutoff": 6,
+      "low_tag_cutoff": 16,
+      "high_tag_full_cutoff": 12,
+      "high_tag_boundary": 13,
+      "selected_full_orbits": 499593,
+      "available_full_orbits": 2340135,
+      "excluded_short_period_words": 0,
+      "old_low_faces": 4096,
+      "old_high_faces": 4096,
+      "old_low_star": 1586,
+      "old_high_star": 2510,
+      "tag_low_faces": 413858131,
+      "tag_high_faces": 137500978,
+      "tag_low_star": 191718188,
+      "tag_high_star": 52790222,
+      "faces_including_empty": 2258366910464,
+      "nonempty_graph_vertices": 2258366910463,
+      "old_star": 1001506450546,
+      "tag_star": 1001506447360,
+      "star_difference": 3186,
+      "star_difference_increment_per_boundary_orbit": 19542,
+      "w": "7",
+      "v": "1/8",
+      "s": "7/8",
+      "entrywise_nonnegative": true,
+      "active_rank_types": 187,
+      "unordered_rank_pairs": 17578,
+      "rank_pairs_admitting_disjoint_faces": 8910,
+      "rank_pairs_with_negative_formal_minimum": 0,
+      "negative_example": null,
+      "clipped_rank_types": 17,
+      "clipping_bounds": {
+        "7": "1927/500",
+        "8": "1669/250",
+        "9": "4309/500",
+        "10": "5099/500",
+        "11": "11563/1000",
+        "12": "12783/1000",
+        "13": "13897/1000"
+      },
+      "exact_gram_rank": 41,
+      "maximum_face_size": 26,
+      "score_numerator": "15764163812288761343231410744861288019428957836303703864297466663761487752268538738320247331178001907635352172809155695077595704513323679339165902909490303167912670145936048050005715635293643044540576284726422662304682350829191959706318323574889557058281598627196149509502361708281702710474973383281489",
+      "score_denominator": "15739307944051732098368211197961728282907412475429614065304668831475222749201751550576282098566609140124675901754044697578846454462402937909169790565276218113004334850802977987736458673180684690407976287322648112146639117328180054797571867597814644954440805864701935963738395854474457297720",
+      "certified_absolute_margin": 72000000,
+      "exact_excess_interval": [
+        "72771890296691/10^6",
+        "72771890296692/10^6"
+      ],
+      "absolute_margin_decimal_display_only": 72771890.29669137,
+      "relative_margin_decimal_display_only": 7.266242794244379e-05
+    }
+  ]
+}

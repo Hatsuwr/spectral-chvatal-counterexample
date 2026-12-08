@@ -1,0 +1,55 @@
+{
+  "n5_downsets_from_antichains": 7581,
+  "n5_permutation_orbits": 210,
+  "expected_n6_representative_pairs": 268989,
+  "csv_partitions_verified": 268988,
+  "missing_partition_pairs": 1,
+  "weighted_labeled_cases_with_partition": 7828342,
+  "weighted_labeled_residual_cases": 12,
+  "weighted_labeled_cases_total": 7828354,
+  "residual": {
+    "facets": [
+      7,
+      11,
+      21,
+      26,
+      28,
+      38,
+      41,
+      44,
+      49,
+      50
+    ],
+    "family_hex": "7135715371fff",
+    "missing_csv_family_hex": [
+      "111053f035f777f"
+    ],
+    "orbit_size": 12,
+    "automorphism_group_size": 60,
+    "nonempty_faces": 31,
+    "star_sizes": [
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "edge_orbit_sizes": [
+      15,
+      30,
+      30,
+      30,
+      15,
+      30,
+      30
+    ],
+    "ldl_positive_pivots": 25,
+    "ldl_zero_pivots": 6,
+    "hoffman_least_eigenvalue": "-11/21",
+    "hoffman_value": 11,
+    "fractional_clique_cover_value": "35/3"
+  },
+  "input_csv_sha256": "6c24beba33ce7488afd94a52556274ce266987c8ba06d255f7dcbbe2fc34d015",
+  "verdict": "No spectral Chvatal H counterexample on a ground set of size at most six"
+}

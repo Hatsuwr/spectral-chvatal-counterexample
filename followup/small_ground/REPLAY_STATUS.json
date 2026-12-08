@@ -1,0 +1,36 @@
+{
+  "arithmetic_status": "PASS in the reviewed pre-staging runs; no new arithmetic run during packaging",
+  "lower_bound": {
+    "source_only_fresh_archive_replay": "PASS before staging",
+    "representative_pairs": 268989,
+    "verified_partition_certificates_including_two_trivial_cases": 268988,
+    "partition_exceptions": 1,
+    "search_cutoffs": 0,
+    "labeled_families": 7828354,
+    "nontrivial_labeled_partitions": 7828340,
+    "exceptional_labeled_families": 12,
+    "expected_csv_bytes": 25694045,
+    "expected_csv_sha256": "6c24beba33ce7488afd94a52556274ce266987c8ba06d255f7dcbbe2fc34d015",
+    "result_file": "lower_bound/audit_output/n6_audit_results.json"
+  },
+  "upper_bounds": {
+    "source_verifier": "PASS before staging",
+    "independent_verifier": "PASS before staging",
+    "exact_ranks": [
+      36,
+      41
+    ],
+    "result_file": "upper_bounds/independent_results.json"
+  },
+  "packaging_checks": {
+    "arithmetic_sources_and_recorded_results_byte_identical": true,
+    "owner_handoff_byte_identical": true,
+    "extracted_verifier_equals_embedded_python": true,
+    "python_sources_parse": true,
+    "upper_audit_display_formula_bodies_unchanged": true,
+    "new_arithmetic_runs": false
+  },
+  "formal_scope": "No new Lean formalization; written construction proofs and exact arithmetic.",
+  "ci_scope": "Existing CI checks the release manifest but does not run these replay commands.",
+  "human_checking_and_understanding": "Some"
+}
