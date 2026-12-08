@@ -1,0 +1,71 @@
+{
+  "title": "Dense lower layers in spectral Chvatal counterexamples",
+  "original_repository_commit": "8ff22870ebff39da7787a9af6e256759cb7b9a5a",
+  "related_public_seed_verifier": "https://github.com/Hatsuwr/spectral-chvatal-counterexample/blob/8ff22870ebff39da7787a9af6e256759cb7b9a5a/verification/followup/verify.py",
+  "source_files": {
+    "primary/RESULTS.md": {
+      "reviewed_input_sha256": "2404fc65ad0714b3c1d06fd02125304ca2412d42b1acdde08105e8cad1dcfdb6",
+      "public_file_sha256": "4e5db4356c4becbc2e904f9cba63b35291d1004b20ec1b3cdad6ecfbf24b8b6e",
+      "byte_identical": false
+    },
+    "primary/verify_offset_completion.py": {
+      "reviewed_input_sha256": "5ba99b47a439b2ff797807233ceddc1035f29da1c905fa5e8b90e3a0e69ed9d1",
+      "public_file_sha256": "5ba99b47a439b2ff797807233ceddc1035f29da1c905fa5e8b90e3a0e69ed9d1",
+      "byte_identical": true
+    },
+    "primary/exact_constants.json": {
+      "reviewed_input_sha256": "b8972b314b9dc9b2a8d6ab7dae6791b7f2c2ea89bdc763e61ab7ee7badc78777",
+      "public_file_sha256": "b8972b314b9dc9b2a8d6ab7dae6791b7f2c2ea89bdc763e61ab7ee7badc78777",
+      "byte_identical": true
+    },
+    "primary/LICENSES.md": {
+      "reviewed_input_sha256": "e2dc34d93768ebc0a2cad4cbbf847236ca426f863621b12cfb64e9d30e63c097",
+      "public_file_sha256": "e2dc34d93768ebc0a2cad4cbbf847236ca426f863621b12cfb64e9d30e63c097",
+      "byte_identical": true
+    },
+    "independent/AUDIT.md": {
+      "reviewed_input_sha256": "4d80e2bd9b97e49a878c163dd6c7be694ed86adfbc0feba04d56c0597979eb6a",
+      "public_file_sha256": "5b1e1ec9ee26aebdcfddcb84b9ff5fd0c99d44ee1452b128827a45284731c393",
+      "byte_identical": false
+    },
+    "independent/verify.py": {
+      "reviewed_input_sha256": "ca3a8b0d637496b177c6dba2d2acd86a0d3819da4c7820a9c8a6f8eca9a9e9fb",
+      "public_file_sha256": "ca3a8b0d637496b177c6dba2d2acd86a0d3819da4c7820a9c8a6f8eca9a9e9fb",
+      "byte_identical": true
+    },
+    "independent/exact_results.json": {
+      "reviewed_input_sha256": "fbebd2ad1dc70d7114898f697b168fcc34328ac18f9e9c48854e8fd053b71b8d",
+      "public_file_sha256": "fbebd2ad1dc70d7114898f697b168fcc34328ac18f9e9c48854e8fd053b71b8d",
+      "byte_identical": true
+    },
+    "independent/LICENSES.md": {
+      "reviewed_input_sha256": "e96b284610c34ee5c50ff3b4b7f8cb7d2af8dfc846c99fead229662901911249",
+      "public_file_sha256": "e96b284610c34ee5c50ff3b4b7f8cb7d2af8dfc846c99fead229662901911249",
+      "byte_identical": true
+    },
+    "HALF_SIZE_BOUND.md": {
+      "reviewed_input_sha256": "8b84d1751314c43cdb888c02a3210fe32de0a570667714b4e61c64b359fe8b3b",
+      "public_file_sha256": "5b98c7a1a16abd4ee1383114fb99444d761b248b3b21900b3a4c554fce7bf995",
+      "byte_identical": false
+    },
+    "BACKGROUND.md": {
+      "reviewed_input_sha256": "2516345ce2a9839a975149c49acc55541ef827aa6ec6b3f37e53f1b0a8209340",
+      "public_file_sha256": "ef0e8841bcb2e357c21312583a7415e665970a0629b0da78d10794ee91055620",
+      "byte_identical": false
+    }
+  },
+  "mathematical_formulas_and_numerical_assertions": "Preserved from the reviewed package.",
+  "public_prose_adaptations": [
+    "Public relative paths replace internal working paths.",
+    "Assembly-status sentences are removed.",
+    "Reference theorem numbering is explicitly arXiv v1.",
+    "Math delimiters and combined-note headings are adapted for GitHub.",
+    "Independent reconstruction is distinguished from human peer review."
+  ],
+  "arithmetic_programs_and_recorded_result_json": "Byte-identical to reviewed inputs.",
+  "formal_scope": "Written proofs plus exact finite arithmetic replays; no new Lean theorem.",
+  "human_checking_and_understanding": "Some",
+  "research_prose_license": "CC BY 4.0",
+  "original_code_data_and_build_instructions_license": "MIT",
+  "credit": "Hatsuwr and contributors"
+}

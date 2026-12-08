@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "arithmetic_implementations": 2,
+  "executions": [
+    {
+      "program": "primary/verify_offset_completion.py",
+      "exit_code": 0
+    },
+    {
+      "program": "independent/verify.py",
+      "exit_code": 0
+    }
+  ],
+  "cross_checked_fields": [
+    "seed_tag_faces",
+    "seed_face_count",
+    "seed_largest_star",
+    "seed_score",
+    "seed_gap",
+    "seed_gap_lower",
+    "certificate_rank",
+    "offset",
+    "new_ground_bound",
+    "maximum_face_bound",
+    "asymptotic_skeleton_density",
+    "active_beta_critical",
+    "active_limiting_margin_at_beta_328_over_803"
+  ],
+  "offset_power_ratio_agreement": true,
+  "base_faces": 8030,
+  "gram_entry_cases": 364,
+  "score_gap_floor": 25705207451307348,
+  "certificate_rank": 157,
+  "half_bound_integer_margin": 129052484457013756540,
+  "half_cutoff_even_comparison": "429/2048 < 9/41",
+  "half_cutoff_odd_comparison": "46189/262144 < 9/50",
+  "written_scope": "Uniform completion, exact ranks, near-half density, the universal half-size bound, and passive-route limits are written proofs, not extrapolations from finite tests.",
+  "new_lean_statement": false
+}

@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "seed_ground": 89,
+  "seed_max_face": 44,
+  "certificate_rank": 157,
+  "seed_tag_faces": 2728475499580241228837,
+  "seed_face_count": 21909658261629337067561110,
+  "seed_largest_star": 8949399638623191230585360,
+  "seed_star_fraction": "328/803",
+  "seed_score": "230419144597206184852681075158666739897429061450770209024116682482188531200/25746882834570314756585685497023485843546101497579",
+  "seed_gap": "661828964487134126944935042220501231727760698320355437477395687760/25746882834570314756585685497023485843546101497579",
+  "seed_gap_lower": 25705207451307348,
+  "offset": 23,
+  "offset_bound": "30204134108078387985706224404382878879052996983087842164910469016928410454286886221150955006233924151379496555158011493466980299705266535127410837487460518420329490698577421230736300568406501001418453272451878764938758878100527942057785721018335054746947374564776445460171627135976829815776403755377771115574198272/1297151398928968956548762235032320541924435506789226441868045430047042013331269732157616352802440039308117692307933727361113918145641664842314277757380280322665622040528802679509695378176951791199632142977983122782602165460018602345163877923235392731492773669976781292234591091983020305633544921875",
+  "offset_bound_divided_by_margin_display_only": 0.9058464952862764,
+  "strict_integer_inequality": "100*328^23*803^88 < 91*25705207451307348*475^111",
+  "new_ground_bound": "89 + ceil(803*(r+22)/328)",
+  "maximum_face_bound": "r+66",
+  "asymptotic_skeleton_density": "328/803",
+  "original_seed_offset27_margin": "1180122557520347823748139171541/200000000000000",
+  "active_beta_critical": "3183001434120/7825062284779",
+  "active_limiting_margin_at_beta_328_over_803": "21340555618304/9928611606049967",
+  "comparison": [
+    {
+      "skeleton_rank": 2,
+      "old_ground_bound": 91,
+      "offset23_ground_bound": 148,
+      "old_max_face": 45,
+      "offset23_max_face": 68
+    },
+    {
+      "skeleton_rank": 50,
+      "old_ground_bound": 235,
+      "offset23_ground_bound": 266,
+      "old_max_face": 93,
+      "offset23_max_face": 116
+    },
+    {
+      "skeleton_rank": 100,
+      "old_ground_bound": 385,
+      "offset23_ground_bound": 388,
+      "old_max_face": 143,
+      "offset23_max_face": 166
+    },
+    {
+      "skeleton_rank": 106,
+      "old_ground_bound": 403,
+      "offset23_ground_bound": 403,
+      "old_max_face": 149,
+      "offset23_max_face": 172
+    },
+    {
+      "skeleton_rank": 107,
+      "old_ground_bound": 406,
+      "offset23_ground_bound": 405,
+      "old_max_face": 150,
+      "offset23_max_face": 173
+    },
+    {
+      "skeleton_rank": 125,
+      "old_ground_bound": 460,
+      "offset23_ground_bound": 449,
+      "old_max_face": 168,
+      "offset23_max_face": 191
+    },
+    {
+      "skeleton_rank": 200,
+      "old_ground_bound": 685,
+      "offset23_ground_bound": 633,
+      "old_max_face": 243,
+      "offset23_max_face": 266
+    },
+    {
+      "skeleton_rank": 1000,
+      "old_ground_bound": 3085,
+      "offset23_ground_bound": 2592,
+      "old_max_face": 1043,
+      "offset23_max_face": 1066
+    }
+  ],
+  "scope": "Sufficient construction and bounds; no optimality or minimum-ground-size claim. Outside existing Lean theorems."
+}

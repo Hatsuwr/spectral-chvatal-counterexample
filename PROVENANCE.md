@@ -18,4 +18,4 @@ The [README](README.md) gives the theorem names, reproduction commands, pinned d
 
 ## Materials
 
-This repository provides proof source, exact-verification code, supporting data, and reproduction documentation. Research prose is distributed separately. The [license scope](LICENSE_SCOPE.md) distinguishes the original software and build documentation from research publications and third-party dependencies.
+This repository provides proof source, exact-verification code, supporting data, and reproduction documentation. The separately licensed [dense-layer follow-up](followup/dense_layers/README.md) includes research prose; the original manuscript is distributed separately. The [license scope](LICENSE_SCOPE.md) distinguishes the original software and build documentation from research publications and third-party dependencies.

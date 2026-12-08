@@ -43,6 +43,8 @@ The programs reconstruct base families, coordinate stars, Gram-vector entries, t
 
 Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside both Lean theorems; the 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
 
+A separate [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the two Lean statements and the original manuscript; its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
+
 ## Lean reproduction
 
 The build uses:
