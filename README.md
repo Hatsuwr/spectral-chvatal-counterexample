@@ -1,0 +1,80 @@
+# Exact certificates for spectral Chvátal counterexamples
+
+This repository contains Lean formalizations of explicit certificates on 92 ground elements and on 89 ground elements with split tags, together with exact-arithmetic checks for these examples and related constructions.
+
+The target is **Conjecture H** in [Ellis, Filmus, and Friedgut, *Chvátal's conjecture: a proof from The Book*, Section 5](https://arxiv.org/html/2609.28404v3#S5): tightness of the optimized weighted Hoffman bound for disjointness graphs of hereditary families. The ordinary Chvátal theorem remains intact. This work does not resolve the separate inertia Conjecture I.
+
+## Formal statements
+
+| Entry theorem | Source |
+| --- | --- |
+| SpectralH92.spectral_chvatal_prime_counterexample_92_real | [SpectralH92Prime.lean](lean/SpectralH92Prime.lean) |
+| SpectralH89.spectral_chvatal_prime_counterexample_89_real | [SpectralH89Final.lean](lean/SpectralH89Final.lean) |
+
+Each theorem verifies:
+
+- The concrete family is hereditary, with graph vertices exactly its nonempty faces.
+- Every coordinate star is at most the stated maximum, and a coordinate attains it.
+- A rational matrix on those vertices is positive semidefinite over the reals, has trace one, and vanishes on disjoint pairs.
+- Its entries are nonnegative, and their total sum is strictly larger than the largest star.
+
+These are strict feasible certificates for the theta and Schrijver theta-prime bounds. They do not compute an exact optimum. The **weighted Hoffman implication is a separate written argument**, outside these Lean statements.
+
+Ground-element counts are not graph-vertex counts. The formalized 89-element family has two tag blocks of 36 elements. The cycle-tag family is separate. Compact formulas and finite sums avoid materializing the enormous product matrices.
+
+## Exact arithmetic
+
+Run from the repository root with Python 3.10 or newer. No third-party Python packages are required.
+
+~~~bash
+python3 verification/verify_92.py
+python3 verification/verify_extensions.py
+python3 verification/verify_skeleton_extensions.py
+python3 verification/verify_ring89_completion.py
+python3 verification/audit_ring89_completion.py
+python3 verification/followup/verify_seven_base.py
+python3 verification/followup/verify_91_full18.py
+python3 verification/followup/verify.py
+~~~
+
+The final command also runs the restricted full-18 verifier, so these eight entrypoints cover nine programs. The checks use exact integers and fractions; decimal output is for display.
+
+The programs reconstruct base families, coordinate stars, Gram-vector entries, tag counts, and strict gap comparisons. They also check specified completion constructions and finite certificates supporting written arguments. Finite checks do not replace proofs of infinite statements.
+
+Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside both Lean theorems; the 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
+
+## Lean reproduction
+
+The build uses:
+
+- Lean **4.19.0**, release commit 6caaee842e9495688c1567e78c0e68dbb96942aa.
+- Mathlib **v4.19.0**, commit c44e0c8ee63ca166450922a373c7409c5d26b00b.
+- The transitive revisions in [lake-manifest.json](lean/lake-manifest.json).
+
+With the pinned Lean release available on PATH, plus Git, Python 3, and Bash:
+
+~~~bash
+bash lean/ci/check.sh
+~~~
+
+The checker verifies source hashes and dependency pins, obtains the matching Mathlib cache, compiles both developments in a fresh temporary directory, and checks both final axiom reports:
+
+~~~text
+propext, Classical.choice, Quot.sound
+~~~
+
+Keep the committed dependency manifest when reproducing this version; do not replace it with a dependency update. Build transcripts are written to the lean/build-logs directory.
+
+## Continuous integration
+
+The [workflow](.github/workflows/verify.yml) has separate exact-arithmetic and Lean jobs. It checks the repository source manifest, runs all eight Python entrypoints, performs the clean pinned Lean build, and retains its build logs as an artifact. A successful run establishes these checks for that run's source revision.
+
+## Scope and provenance
+
+The cycle examples, weighted Hoffman transfer, exact matrix ranks, infinite families, completion arguments, and positive boundary cases have written proofs outside the two concrete Lean theorems. The arithmetic programs verify their stated finite calculations. No minimum-ground-size, complete-classification, or exact-theta claim is made.
+
+The work used substantial AI assistance. Human checking and understanding are declared **partial**. See [PROVENANCE.md](PROVENANCE.md).
+
+## License
+
+Original code, verification data, and build documentation are covered by the [MIT license](LICENSE). Research manuscripts and other research prose require their own license notice. Third-party dependencies retain their respective licenses. See [LICENSE_SCOPE.md](LICENSE_SCOPE.md).
