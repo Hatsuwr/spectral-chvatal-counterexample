@@ -1,0 +1,873 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplement to Counterexamples to the spectral Chvatal conjecture H},
+ pdfauthor={David LaPierre},pdfsubject={Supplement, 13 December 2026},
+ pdfkeywords={hereditary families, disjointness graphs, weighted Hoffman, Lovasz theta}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\itshape Spectral Chv\'atal conjecture H \enspace$\cdot$\enspace Supplement\hfil
+    \normalfont\small David LaPierre}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small S\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{\large Technical supplement to\\[3pt]
+ \LARGE Counterexamples to the spectral Chv\'atal conjecture H}
+\author{David LaPierre}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{paper}
+\begin{abstract}
+We prove two restrictions on a possible eight-point counterexample
+and give the details of the original 92- and 89-point constructions.
+For the product method we characterize which pairs of positive semidefinite
+matrices yield a strict gap, exhibit infinite classes of such pairs
+and prove that the 78 tag points in the first example are optimal
+under its specific marker assumptions.
+\end{abstract}
+
+\paragraph{Notation.}
+A downset $\F\subseteq 2^{[n]}$ contains every subset of each of its
+members, called faces. Let $s_i$ count its faces containing $i$ and $t=\max_i s_i$.
+The vertices of $G_+(\F)$ are the nonempty faces, and disjoint pairs
+are adjacent. In the notation of the accompanying paper,
+$\vartheta$ maximizes the sum of entries of a positive semidefinite
+matrix $W$ of trace one with zeros on edges, while $\vartheta'$ also
+requires entrywise nonnegativity. Normalizing the outer product of
+a largest star indicator gives $t\le\vartheta'\le\vartheta$.
+A \emph{gap} means a strict excess over $t$ for the relaxation under
+discussion. Section~\ref{sec:checks} describes the computational checks.
+
+\section{Restrictions at eight points}\label{sec:reduced}
+The main paper proves equality through seven points. The questions here
+are how many stars must tie in an extremal example and whether arbitrary
+triples above a complete second layer can give a gap.
+
+Fix $n$, allowing unused labels. For a given relaxation, among families
+with a gap minimize $t$, then maximize $|\F|$. Write $S=\{i:s_i=t\}$
+and $U=[n]\setminus S$. Every subset of $U$ is present, since adding
+a minimal missing one with a zero row would preserve the gap. There
+is no complementary pair. Indeed deleting all such pairs preserves
+heredity, since if a subset is removed then the complement of any
+face containing it also belongs to $\F$. Each pair lowers all stars by
+one and costs at most one in the objective. To see the latter, partition
+the Gram rows into blocks with respective bounds $b_j$ and traces
+$\tau_j$. The total score is at most
+$(\sum_j\sqrt{b_j\tau_j})^2\le\sum_j b_j$.
+A complementary pair contributes a block of orthogonal rows, with
+the empty row taken as zero. Thus deletion would contradict minimality.
+
+\subsection{How many stars can tie?}
+\begin{proposition}\label{prop:ties}
+For either relaxation, if a gap exists on $n\ge8$ labels, one exists
+with at least four largest stars, all subsets of the other labels,
+and no complementary pair. At the minimum ground size, a family chosen
+by the preceding rule also has maximum face size at most $n-3$.
+\end{proposition}
+\begin{proof}
+Put $m=|S|$, $u=|U|$ and suppose first that $u>0$. Since $U\in\F$, we have $S\notin\F$. Sum
+$|X|/m-|Y|/u$ over $X\subseteq S$, $Y\subseteq U$ with $X\cup Y\in\F$.
+The sum is $t$ minus the mean outside degree, hence at least one.
+The empty $X$ contributes $-2^{u-1}$ and $X=S$ contributes zero.
+On the other traces, replacing $|X|/m$ by $1/2$ gives an upper bound
+on the sum. Indeed the average link size decreases with $|X|$ by
+inclusion along a random chain, so pair ranks $r,m-r$.
+For each such $X$ the positive contributions after replacement sum
+to at most
+\[
+ \sum_{j<u/2}\binom uj(1/2-j/u)
+  =\tfrac12\binom{u-1}{\lfloor(u-1)/2\rfloor}.
+\]
+Consequently
+\[
+ 1+2^{u-1}\le(2^{m-1}-1)\binom{u-1}{\lfloor(u-1)/2\rfloor}.
+\]
+This excludes $m\le2$ and excludes $m=3$ for $u\ge6$, since the
+central binomial proportion is nonincreasing and is $10/32$ at
+$u-1=5$.
+
+Here are details for $m=3,u=5$. For each $i\in S$ let $X_i,P_i$ be
+the links on $U$ of $\{i\}$ and $S\setminus\{i\}$, of sizes $x_i,p_i$.
+Order $p_1\le p_2\le p_3$. Put $g=t-\sum_i p_i$. Counting gives
+$x_i=p_i+g$, $g\ge p_3-p_1$ by inclusion, and $2p_i+g\le32$
+by complement exclusion. Let $f(a)$ sum the $a$ smallest ranks in
+$2^U$, with multiplicities. The five outside stars give
+\[
+ R=5(t-17)-\sum_i\bigl(f(p_i)+f(x_i)\bigr)\ge0.
+\]
+Looping over $0\le p_1\le p_2\le p_3\le16$ and
+$p_3-p_1\le g\le32-2p_3$ leaves just
+\[
+ (p_1,p_2,p_3\,;\,g,R)\in
+ \{(14,15,15\,;\,1,0),(15,15,15\,;\,0,2),
+   (15,15,15\,;\,1,1),(16,16,16\,;\,0,5)\}.
+\]
+Write $K=\{Y\subseteq U:|Y|\le2\}$. Taking all links equal to $K$
+gives outside degrees 46. When $g=0$ all six links coincide by
+inclusion. Size 15 would require every link degree at most four,
+contradicting $f(15)=23$. At size 16 the bound of five and $f(16)=25$
+force $K$. In the first tuple all links minimize incidence and all
+outside degrees must be 44. But $X_1=P_2=P_3$ miss the same edge
+of $K$, costing at least three incidences at each endpoint.
+
+In the remaining tuple a triple in a pair link would also occur in two
+singleton links, exceeding $R=1$. A singleton link using the one extra
+incidence exchanges an edge of $K$ for a triple. Its two contained pair
+links must also omit that edge. Its endpoints then lose at least two
+incidences each, whereas using the extra incidence requires all outside
+degrees to be 45. Thus $X_i=K$, and the three pair links each omit an
+edge. These edges must cover $U$, giving $ab,ac,de$ up to relabeling.
+
+For the two surviving families, \texttt{three/three\_check.py} verifies
+positive semidefinite matrices $tI-J+Y$ with $J$ the all-ones matrix and $Y$ supported on disjoint pairs. Pairing with $W$ bounds its score by $t$. The sizes $(|G_+|,t)$ are $(127,48)$
+and $(124,46)$. The three tied-star indicators lie in each kernel,
+as does the indicator of faces meeting $S$ twice in the first case.
+On the three root singletons, supplemented by one root pair in the
+first case, these columns form a unit triangular matrix. The remaining
+principal blocks have 123 and 121 positive pivots. This completes the
+four-star assertion.
+
+When $u=0$ the assertion about ties is immediate.
+For the size bound, allow either case. A face of size $n-1$ contradicts complement exclusion.
+If a face $R$ misses exactly $x,y$, then $\{x,y\}$ is absent, so at
+least one of them, say $x$, is tied. Let $B,C$ be their respective
+links on $R$. For every $i\in R$,
+\[
+ t=|B|\le2^{|R|-1}+s_i(B)
+       \le 2^{|R|-1}+s_i(B)+s_i(C)=s_i(\F)\le t .
+\]
+Hence $C=\{\varnothing\}$. The row for $\{y\}$ is orthogonal to all
+other rows. Deleting it leaves a gap on fewer points, since the score
+is a trace-weighted average of the two block scores and the star at
+$x$ is unchanged. This contradicts the minimum ground size.
+\end{proof}
+
+\subsection{An arbitrary third layer on eight points}
+\begin{proposition}\label{prop:triples}
+For a downset on eight points consisting of all sets of size at most
+two and any selection of triples, $\vartheta=\vartheta'=t$.
+\end{proposition}
+\begin{proof}
+For each nonempty face $X$ take a subspace $L_X$, requiring
+orthogonality on disjoint pairs. For a unit handle $h$ write
+$v_X=P_{L_X}h$ and $x_X=\|v_X\|^2$. It suffices to prove
+$\sum_X x_X\le t$, by taking the spans of individual Gram rows
+with $h$ pointing along their sum when this sum is nonzero.
+For trace-one rows $u_X$, Cauchy--Schwarz gives
+$\|\sum_Xu_X\|^2\le(\sum_X\|u_X\|\sqrt{x_X})^2\le\sum_X x_X$.
+
+In a counterexample minimize $t$ and then maximize the triple count
+\emph{within this class}. Let $q_i$ count triples through $i$, put
+$q=\max_i q_i$, $S=\{i:q_i=q\}$ and $m=|S|$. Then $t=8+q$.
+Every triple outside $S$ is present, by zero extension, and none
+covering $S$ is present, by deleting it at cost at most one. If $r_b$
+counts triples meeting $S$ in $b$ points, then
+\[
+       8-m\le\sum_i(q-q_i)=\sum_b(8b/m-3)r_b .
+\]
+For $m=1,2$ the right side is negative. For $m=3$ it is
+$-30-r_1/3+7r_2/3\le5$, forcing exactly the ten outside triples
+and all fifteen triples meeting $S$ twice. Here $t=18$.
+Write $A$ for a label in $S$ and $B$ for one outside.
+Average the following partitions uniformly over permutations within
+the two classes, with the indicated total weights.
+\[
+ \begin{array}{c|l}
+ 3& AA,\ A,\ BB,\ BB,\ B\\
+ 10& AAB,\ AB,\ BBB\\
+ 5& AAB,\ AB,\ BB,\ B
+ \end{array}
+\]
+Each face is covered to weight at least one, so orthogonality bounds
+the sum by 18.
+
+For $m\ge4$ choose four tied labels $P$, and let $Q=P^c$.
+Assign zero spaces to missing triples, then replace each space by the
+span of all spaces below it. This preserves disjoint orthogonality and
+can only increase gains. Split off the mutually orthogonal singleton
+spaces. A handle component there contributes at most $t$ times its
+squared norm, since every face space either contains that singleton
+space or is orthogonal to it. Normalize the residual handle if nonzero.
+
+Let $G$ be the Gram of this handle and the 84 residual pair and triple
+projections. Then $G_{00}=1$, $G_{0X}=G_{XX}=x_X$,
+$G_{XY}=x_X$ for $X\subseteq Y$ and $G_{XY}=0$ for disjoint sets.
+For $[M]=\langle M,G\rangle$ and triple indicators $a_T$, the exact
+matrices in \texttt{eight/gr.json} give
+\[
+ t-\sum_{|e|=2}x_e-\sum_T a_T x_T
+ =[H]+\sum_T\bigl((1-a_T)[A_T]+a_T[V_T]\bigr)
+       +\sum_{j\in Q}(q-q_j)[C_j]\ge0.
+\]
+Here $H,A_T,V_T,C_j$ are positive definite. To see how the
+identity is checked, introduce the symmetric matrices $L_i^*$ for
+$i\in P$ from the same data. The verifier uses the Gram relations
+to check $\sum_{i\in P}[L_i^*]=0$ and
+\[
+\begin{aligned}
+ {}[H]+\sum_T[A_T]&=8-\sum_{|e|=2}x_e,\\
+ {}[V_T]-[A_T]&=\frac{|T\cap P|}{4}
+   \left(1-\sum_{j\in Q}[C_j]\right)-x_T+
+   \sum_{j\in T\cap Q}[C_j]+\sum_{i\in T\cap P}[L_i^*].
+\end{aligned}
+\]
+Multiply the second line by $a_T$ and sum over all 56 triples.
+Every $i\in P$ occurs with weight $q$, so the auxiliary terms cancel.
+Symmetry within $P,Q$ reduces positivity to ten matrices of order 85,
+with 850 positive integer pivots. This covers all $2^{56}$ choices.
+\end{proof}
+
+\clearpage\section{The formalized 92-point example}\label{sec:formal92}
+The product construction in the first version pairs two small Gram
+matrices with a second factor, called the tag family. Varying this
+factor will give further examples.
+
+\begin{theorem}\label{thm:main}
+There is a downset $\F$ on 92 ground elements with
+\[
+t(\F)=55{,}537{,}434{,}498{,}114{,}556{,}583{,}918{,}976
+\quad\text{and}\quad \vartheta(G_+(\F))>t(\F).
+\]
+There is a rational matrix on exactly the nonempty faces, positive semidefinite
+over the reals, with trace one, zero on disjoint pairs and nonnegative entries,
+whose objective exceeds $t(\F)$. In particular $\vartheta'(G_+(\F))>t(\F)$.
+This family also refutes Conjecture H of \cite[Section~5]{eff}.
+\end{theorem}
+
+Use 11 old points and three helpers $a,b,c$ for the base $\D$.
+Above each old set $F$ of size at most four, allow helper subsets
+$\varnothing,\{a\},\{b\},\{a,b\},\{c\}$. Above larger old sets allow
+only $\varnothing$. Thus
+\[
+ \begin{aligned}
+ m&=2^{11}+4\sum_{j=0}^{4}\binom{11}{j}=4296,\\
+ t&=2^{10}+4\sum_{j=0}^{3}\binom{10}{j}=1728
+ \end{aligned}
+\]
+are the number of base faces and the size of every old star.
+The helper stars have sizes $1124$, $1124$, and $562$.
+
+On 78 fresh points take $\E=\{T:|T|\le33\}$, and take
+$\F=\D\times\E=\{D\cup T:D\in\D,T\in\E\}$.
+These are downsets. Write $M=|\E|$, $P=M-1$, and
+\[
+ R=\sum_{j=1}^{33}\binom{78}{j}\frac{78-j}{j}.
+\]
+Each tag star is $\sum_{j=0}^{32}\binom{77}{j}$, so it is less than
+$(2011/5000)M < (t/m)M$. Therefore the largest star in the product is
+$tM$.
+
+\paragraph{Why the Gram construction works.}
+The base supplies two Gram matrices that agree on disjoint pairs.
+The tag supplies a Gram matrix with entry $-1$ on disjoint pairs.
+These two properties will make the product entries cancel.
+
+For a base face $D$ with old part $F$ of size $s$, set
+\[
+ Y_s=\begin{cases}6s&s\le5,\\4(11-s)&6\le s\le10,\\0&s=11,\end{cases}
+ \qquad Z_s=Y_s-3s\quad(s<11),\qquad Z_{11}=0.
+\]
+Write $e=4096$ and $K=6e$. Let $X,Y$ be the Gram matrices of
+\[
+ x_D=\bigl((K(\ind_{i\in F}-\ind_{j\in F}))_{i<j},\ Ks+Z_s\bigr),
+ \qquad y_D=(64Y_s,Z_s).
+\]
+Both vectors vanish when $F$ is empty. The pairwise-difference identity
+$\sum_{i<j}(f_i-f_j)(g_i-g_j)
+=n\langle f,g\rangle-(\sum f_i)(\sum g_i)$ gives
+\begin{equation}\label{eq:matched-difference}
+ (X-Y)_{D,D'}=
+ 11K^2|F\cap F'|-e(Y_s-6s)(Y_u-6u),
+ \qquad s,u<11,\quad u=|F'|.
+\end{equation}
+On disjoint old parts, the intersection term vanishes and the smaller
+rank is at most five, making the second term zero. On overlapping old
+parts, the first term is at least $11K^2$, and the subtracted term is
+at most $3600e<11K^2$ since $0\le Y_s\le6s\le60$.
+At full old rank the $Y$ row is zero, the difference block of $x_D$
+is zero, and its scalar coordinate pairs nonnegatively with every row
+because $Ku+Z_u\ge0$ for $0\le u\le11$.
+The only old part disjoint from it is empty. Thus $X-Y$ is
+entrywise nonnegative and gives zero on disjoint base pairs.
+
+For a nonempty tag $T$ put
+$q_T=((\ind_{i\in T}-\ind_{j\in T})/|T|)_{i<j}$, and let $C$
+be the Gram matrix of these vectors. The same difference identity gives
+\[
+ C_{T,U}+1=\frac{78|T\cap U|}{|T|\,|U|},\qquad C\one=0 .
+\]
+The row-sum identity follows since $\sum_Tq_T=0$ by permutation
+symmetry. With $J_P=\one\one^\top$ on the $P$ nonempty tags, form
+\[
+ G=X\otimes J_P+Y\otimes C
+  =(X-Y)\otimes J_P+Y\otimes(C+J_P).
+\]
+The first expression proves $G\succeq0$ and is the Gram of
+$x_D\oplus(y_D\otimes q_T)$. The second shows that $G$ vanishes on
+disjoint product pairs. Their base parts make $X-Y$ zero and their
+tag parts make $C+J_P$ zero.
+
+For entrywise nonnegativity, note that $Y$ has nonnegative entries. On its nonzero rows $Y_s\ge4$ and $|Z_s|\le26$, so
+$Y_{D,D'}\ge16e-26^2>0$. Both terms in the second expression
+for $G$ are therefore entrywise nonnegative.
+Extend by zero on empty-tag rows and omit the all-empty face.
+
+\paragraph{An exact strict score.}
+Set $A=\sum_D\|x_D\|^2$, $B=\sum_D\|y_D\|^2$, and
+$J=\|\sum_D x_D\|^2$. The rank sums give
+\[
+ (A,B,J)=(126290108388015,\ 8077038255,\ 218250183064396681).
+\]
+For instance, with $c_s=\binom{11}{s}(5\text{ if }s\le4\text{, else }1)$,
+the summands for $A,B$ are $c_s(11K^2s+2KsZ_s+Z_s^2)$ and
+$c_s(eY_s^2+Z_s^2)$. Also $J=(\sum_s c_s(Ks+Z_s))^2$ by equality of the
+old stars. The product Gram has trace $AP+BR$ and total sum $JP^2$.
+Binomial sums give $P>10^{22}$ and $R/P<14957/10000$. The integer slack
+\[
+ 10000(J-tA)-14957tB=1023748509520
+\]
+is positive. Indeed, putting $\mu=R/P$, the condition
+$JP^2>t(P+1)(AP+BR)$ is equivalent to
+$J-tA-tB\mu>t(A+B\mu)/P$. The left side exceeds $1023748509520/10000$,
+and the right side is less than 1. Dividing the Gram by its trace proves
+Theorem~\ref{thm:main}. The exact score exceeds the star, per tag face,
+by more than $9785412/10^{12}$.
+Its relative excess over the star is approximately $5.662854588\cdot10^{-9}$.
+The strict comparison above uses exact arithmetic throughout.
+
+\paragraph{Size of the example.}
+The tag size is $M=32{,}139{,}719{,}038{,}260{,}738{,}763{,}842$.
+The base has $1+2\binom{11}{4}$ maximal faces, so the product has
+$7{,}206{,}336{,}798{,}387{,}426{,}000{,}353{,}780$ maximal faces.
+Here ``92'' counts ground elements. The number of disjointness-graph vertices is
+\[
+ mM-1=138{,}072{,}232{,}988{,}368{,}133{,}729{,}465{,}231.
+\]
+Every ground element occurs, and the maximum face size is $11+33=44$.
+
+\pagebreak[3]\begin{proposition}\label{prop:rank}
+The specific 92-element witness just constructed has rank exactly 165.
+\end{proposition}
+\begin{proof}
+The $x_D$ span has dimension 11. Its difference block has dimension at most
+10 and its scalar block at most one, while the old-singleton rows attain both
+bounds. Their differences span the ten-dimensional difference space and their
+sum has a nonzero scalar coordinate. The $y_D$ span has dimension two. Old ranks one and six give $(384,3)$ and $(1280,2)$, with nonzero determinant.
+The singleton tag vectors span the 77-dimensional image of the difference
+map on 78 coordinates and sum to zero. Averaging a fixed base row's product
+vectors over singleton tags therefore isolates $(x_D,0)$. Subtraction isolates
+$(0,y_D\otimes q_T)$. The full span is the direct sum of the $x$-span and
+the tensor product of the $y$- and tag-spans, of dimension $11+2\cdot77=165$.
+Zero padding and normalization preserve rank.
+\end{proof}
+
+More generally, the same argument gives
+$\operatorname{rank}X+\operatorname{rank}Y\,\dim\operatorname{span}\{q_T\}$
+whenever zero lies in the affine span of the tag vectors. No independence
+between the $x_D$ and $y_D$ as functions of $D$ is needed.
+
+\section{Which matched pairs can produce a gap?}
+Let $\D$ be a downset with $m$ faces including the empty set and largest star $t>0$.
+Take PSD matrices $X,Y$ on its faces, with zero empty rows, agreeing on
+disjoint pairs. Write $A=\tr X>0$, $B=\tr Y$, $J=\langle\one\one^\top,X\rangle$
+and $L=\langle\one\one^\top,Y\rangle$.
+For a tag downset $\E$ with $P=|\E|-1>0$, choose weights $w_i\ge0$
+summing to one with $V(T)=\sum_{i\in T}w_i>0$ on nonempty tag faces.
+The \emph{unscaled} construction uses $x_D\oplus(y_D\otimes q_T)$,
+where $x,y$ are Gram vectors for $X,Y$ and
+\[
+ (q_T)_i=\sqrt{w_i}(\ind_{i\in T}/V(T)-1).
+\]
+As before, the empty tag rows are zero and disjoint tag vectors have
+dot product $-1$.
+
+\begin{theorem}\label{thm:criterion}
+Within the unscaled construction above, some hereditary tag and some marker
+weights give a strict $\vartheta$ gap if and only if
+\[
+             \Delta:=J-tA-(m-t)B>0.
+\]
+The necessity holds for arbitrary finite tag families containing the empty
+set, including asymmetric families that are not hereditary. When the condition
+holds, uniform-marker tags with a plain cardinality cutoff work for every
+sufficiently large ground size. If $Y$ and $X-Y$ are entrywise nonnegative,
+these sufficient constructions give a strict $\vartheta'$ gap as well.
+\end{theorem}
+\begin{proof}
+Take expectations over nonempty tag faces, and put $k=\mathbb E(1/V)-1$,
+$\eta=\|\mathbb E q_T\|^2$, $p_i=\Pr(i\in T)$ and
+$s=\max\{t|\E|/P,m\max_i p_i\}$.
+The largest product star is $sP$ and the score is
+$P(J+L\eta)/(A+kB)$. By Cauchy--Schwarz,
+\[
+ \eta=\sum_i w_i(\mathbb E[\ind_{i\in T}/V])^2-1
+ \le (\max_i p_i)\mathbb E(1/V)-1
+ \le (s/m)(1+k)-1.
+\]
+Since $0\le L\le mB$, the right side of the displayed bound for $\eta$
+is nonnegative and
+\[
+ J+L\eta-s(A+kB)\le J-mB-s(A-B)
+ =\frac{m-s}{m-t}\Delta+\frac{s-t}{m-t}(J-mA).
+\]
+Here $t\le s\le m$. Deleting a star coordinate injects that star into its
+complement in the base, so $t\le m/2$, while $(P+1)/P\le2$ and $p_i\le1$.
+Both coefficients are nonnegative and $J\le mA$ by Cauchy--Schwarz.
+Thus $\Delta\le0$ precludes a strict gap.
+
+For sufficiency let $p=t/m\le1/2$. For $p<1/2$ use all subsets of
+$[N]$ of size at most $\lfloor pN\rfloor$ with uniform weights.
+These tags have star density at most $p$ and $\eta=0$.
+If $b=\lfloor pN\rfloor$, the deficit from $b$ has a geometric tail. The ratio of consecutive ranks below $b$ is at most $b/(N-b+1)$.
+Hence $\mathbb E(N/|T|)\to1/p$ over nonempty faces. To see uniform
+integrability here, split at $|T|=b/2$. The contribution below it is at most
+$N$ times a geometrically small tail. For $p=1/2$ take the full cube and
+use binomial concentration and its exponentially small lower tail instead.
+In either case $P/|\E|\to1$, so the score per tag face tends to
+$J/[A+B(m-t)/t]>t$.
+Finally each constructed entry is $(X-Y)_{DD'}+
+(1+\langle q_T,q_U\rangle)Y_{DD'}$, and the second coefficient is
+nonnegative. This proves the stated $\vartheta'$ refinement.
+\end{proof}
+
+\paragraph{A short existence proof from an 80-face base.}
+The criterion also gives a hand-checkable existence proof without the
+large counts of Section~\ref{sec:formal92}. Use five old points and helpers $a,b$.
+Allow helper traces $\varnothing,\{a\},\{b\}$ above old ranks at most
+two, and $\varnothing,\{a\}$ above higher ranks. This downset has
+$m=80$, old stars $t=37$, and helper stars $32,16$.
+Put $\epsilon=1/4096$ and
+\[
+ (y_0,\ldots,y_5)=(0,1,2,74/43,37/43,0),\qquad
+ z_s=y_s-s/2\ (s<5),\qquad z_5=0.
+\]
+For an old part $F$ of rank $s$ use the rational vectors
+\[
+ x_F=\bigl(64(\ind_{i\in F}-\ind_{j\in F})\bigr)_{i<j}
+          \oplus(64s+z_s/64),\qquad
+ u_F=(y_s,z_s/64),
+\]
+and duplicate them over the allowed helper traces. Their Gram matrices
+$X,Y$ satisfy, for $s,r<5$,
+\[
+ (X-Y)_{F,H}=5|F\cap H|/\epsilon-(y_s-s)(y_r-r).
+\]
+On disjoint old parts one rank is at most two, so this is zero.
+On overlaps it is at least $20480-16>0$. The full-old-set row has
+$u_F=0$ and pairs in $X$ as $5r/\epsilon+5z_r\ge0$.
+Old-empty rows vanish. Also $Y$ is entrywise nonnegative. On active
+ranks $y_s>1/2$ and $|z_s|\le5/2$, so its entries exceed
+$1/4-25/16384>0$.
+
+The lifted rank counts are $(3,15,30,20,10,2)$. Write
+$Z=\sum_Fz_{|F|}$ and $Z_2=\sum_Fz_{|F|}^2$, including these
+multiplicities. Pairing ranks $i$ and $5-i$ gives
+\[
+ \Delta=J-37A-43B
+ =\frac{875}{43}+\epsilon(Z^2-80Z_2).
+\]
+Here the two paired sums are
+$\sum_{i=1}^2\binom5i i(5-i)=80$ and
+$\sum_{i=1}^2\binom5i i^2=45$. With $k=43/37$ they give
+$80+45(2/k-3k)=875/1591$ for the leading value of $\Delta/37$.
+Since $Z_2\le80(5/2)^2=500$ and $80/37<3$,
+\[
+ \frac{\Delta}{37}\ge\frac{875}{1591}-\frac{1500}{4096}>0.
+\]
+Theorem~\ref{thm:criterion} therefore supplies strict $\vartheta'$ gaps
+using sufficiently large plain cutoff tags. The seven base points are
+only one factor of the resulting family.
+
+For the original 14-point base in Section~\ref{sec:formal92},
+$\Delta=133935667921$ in the integer scaling used there.
+Thus the rule $b=\lfloor72N/179\rfloor$ works for all sufficiently
+large $N$. Section~\ref{app:tagbarrier} treats the opposite question
+of excluding small tags for this fixed pair.
+
+\clearpage\section{Infinitely many different bases}\label{sec:bases}
+\begin{proposition}
+For every odd $n=2r+1\ge5$, a base on $n+2$ points satisfies
+Theorem~\ref{thm:criterion}. Above old sets of size $\le r$ allow helper
+subsets $\varnothing,\{a\},\{b\}$. Above the other old sets allow just
+$\varnothing,\{a\}$.
+\end{proposition}
+\begin{proof}
+Put $u=\binom{2r}{r}/4^r$, $m=5\cdot4^r$ and
+$t=(5-u)4^r/2$, the common old-star count. Both helper stars are
+smaller (they are $2\cdot4^r$ and $4^r$).
+Let $k=(m-t)/t=(5+u)/(5-u)$ and take $y_i=i$ for $i\le r$ and
+$y_i=(n-i)/k$ for $i>r$, with $z_i=y_i-i/2$ except $z_n=0$.
+On nonempty old sets let $s_j$ indicate the star of old point $j$ and
+$\ell=\sum_j s_j$. For rational $\epsilon>0$ use
+\[
+ X=(n/\epsilon)\sum_j s_js_j^\top+\ell z^\top+z\ell^\top+
+ \epsilon zz^\top,\qquad Y=yy^\top+\epsilon zz^\top.
+\]
+Duplicate rows and columns over the helper choices. All rows over the old
+empty set are zero. Both matrices are PSD. For $X$, complete the square
+in $\ell,z$ and use $n\sum_j s_js_j^\top\succeq\ell\ell^\top$.
+They agree on disjoint pairs because one nonempty rank is at most $r$.
+
+Since $\sum_F\ell_F=nt$ and each old star has size $t$, the
+$1/\epsilon$ terms in $J-tA$ cancel. The terms independent of
+$\epsilon$ give the following limit, with $i=|F|$ and each old
+face repeated over its allowed helper choices.
+\[
+ \lim_{\epsilon\downarrow0}\frac{\Delta}{t}
+ =\sum_F \bigl[2(n-i)z_i-ky_i^2\bigr].
+\]
+Pairing ranks $i,n-i$ with multiplicities $3,2$ gives
+\[
+ \sum_{i=1}^r\binom ni\bigl[i(n-i)+(2/k-3k)i^2\bigr].
+\]
+The two rank sums are $n(n-1)4^r/4$ and
+$n4^r(n+1-2nu)/4$, respectively. Substitution shows positivity is
+equivalent to $nu^2(49+u)>25(1+u)$. The cases $r=2,3,4$ follow
+directly. For $r\ge5$, Wallis's product gives $nu^2>2/\pi$ and
+$u\le63/256$. Thus
+$nu^2(49+u)>98/\pi>343/11>25(1+63/256)$.
+A sufficiently small positive rational $\epsilon$ preserves strict
+positivity.
+\end{proof}
+
+\paragraph{More helper profiles.}
+The same proof works with $a>b\ge1$ allowed helper choices above low
+and high ranks, respectively. Take the empty set and $a-1$ singleton
+helpers at low ranks, then retain only the empty set and the first
+$b-1$ such singletons at high ranks. Put $\delta=(a-b)/(a+b)$.
+For large $r$, an old star has maximum size
+$(a+b)4^r(1-\delta u)/2$, as a persistent helper has star size $2\cdot4^r$
+and any other helper has star size $4^r$.
+In the paired rank expression the coefficients are now $a-b$ and
+$b/k-ak$, where $k=(1+\delta u)/(1-\delta u)$. Substitution gives the
+strict condition
+\[
+ n u^2\bigl(2-\delta^2(1-u)\bigr)>1+u.
+\]
+Consequently, if $\delta^2<2-\pi/2$, every sufficiently large odd
+base size in this construction works with a sufficiently small positive
+rational $\epsilon$. The reverse strict inequality
+$\delta^2>2-\pi/2$ makes this particular rank witness fail for all
+sufficiently large sizes. Other witnesses could still succeed.
+Indeed the correction from positive $\epsilon$ to $\Delta$ is
+$\epsilon[(\sum z)^2-m\sum z^2]\le0$, with the sums over all lifted rows.
+The $\vartheta'$ conclusion also extends to the successful bases. Take $\epsilon$ smaller if necessary so that $Y$ is entrywise
+nonnegative and the positive intersection term of $X-Y$ dominates
+on old-overlapping rows.
+Section~\ref{app:onehelper} gives a one-helper variant for every odd old
+ground size at least seven and every even old ground size at least fourteen.
+
+\clearpage\section{Two 89-point products}\label{sec:89}
+The same matched-pair and unscaled tag recipe, with ranks below half
+having $y_i=i$ and upper ranks having $y_i=\gamma(n-i)$, gives two
+89-point versions with explicit tag rules. In each case take
+$z_i=y_i-i/2$ except at full rank, where $z_n=0$. Use the matrices of
+Section~\ref{sec:bases} with $\epsilon=1/16384$ and uniform marker weights.
+\begin{itemize}
+\item \textbf{Two halves.} Use 13 old points and four helpers
+$a,b,c,d$. At old ranks at most five allow all helper subsets except
+$\{a,c,d\},\{b,c,d\},\{a,b,c,d\}$, and otherwise allow only
+$\varnothing,\{a\},\{b\}$. Set $\gamma=5/7$.
+Split the 72 tag points into two blocks of 36, allowing all ranks at most
+32 and the 33-sets with at least 23 points in one block. The largest
+base star is 20,228 among 48,376 base faces. The excess per tag face is
+greater than $2788699012/10^{15}$.
+\item \textbf{Cycle.} Use 11 old points and four helpers.
+Above ranks at most four, the helper fiber is
+$\{\varnothing,\{a\}\}\cup(2^{\{b,c,d\}}\setminus\{\varnothing\})$.
+Above them it is $\{\varnothing,\{a\}\}$. Set $\gamma=9/13$.
+On a cycle of 74 tag points, keep every set of size at most 31 and every
+32-set containing at least 11 adjacent pairs. The largest base star is
+3280 among 8030 base faces. The excess per tag face is greater than
+$2163190965/10^{15}$.
+\end{itemize}
+Both tag actions are transitive, so each tag star equals the total
+face incidence divided by the number of tag points. The half-split boundary has
+$2\sum_{j=23}^{33}\binom{36}{j}\binom{36}{33-j}$ faces.
+The cycle boundary count is
+$\sum_{j=1}^{21}(74/j)\binom{31}{j-1}\binom{41}{j-1}$, by marking one
+of the $j$ runs of selected points.
+
+To recover both scores, let $a_j$ be the tag count at rank $j$ on $N$
+points, using the boundary counts above and full lower layers. Put
+\[
+ M=\sum_j a_j,\quad P=M-1,\quad U=\frac1N\sum_j ja_j,\quad
+ R=\sum_{j\ge1}a_j\frac{N-j}{j}.
+\]
+The largest star is $\max(tM,mU)=tM$ in both examples. With the base
+quantities of Theorem~\ref{thm:criterion}, the excess per tag face is
+$JP^2/[M(AP+BR)]-t$ since each tag layer has zero marker sum.
+
+Both product witnesses are entrywise nonnegative. In the split example $y_j\ge5/7$,
+$y_j\le6$ and $|z_j|\le6$ on active nonfull ranks. In the cycle example
+$y_j\ge9/13$, $y_j\le5$ and $|z_j|\le5$.
+Thus $Y\ge0$, and on an old overlap the positive term $n/\epsilon$
+in $X-Y$ dominates $2n\max|z_j|+(\max y_j)^2$.
+Disjoint old rows have $X-Y=0$.
+The argument of Proposition~\ref{prop:rank} gives exact certificate ranks
+155 and 157, respectively. The rank sums and score comparisons are
+checked in \texttt{check\_products.py}.
+
+\section{One-helper bases of odd and even size}\label{app:onehelper}
+\begin{proposition}
+On $n$ old elements and one helper $a$, let
+\[
+ D_n=2^{[n]}\ \cup\
+ \{F\cup\{a\}:F\subseteq[n],\ |F|<n/2\}.
+\]
+For every odd $n\ge7$ and every even $n\ge14$, this base has a rational
+matched PSD pair satisfying $\Delta>0$ in Theorem~\ref{thm:criterion}.
+For sufficiently small positive rational parameters, the pair also has
+$Y\ge0$ and $X-Y\ge0$ entrywise. Hence each such base gives strict
+$\vartheta'$ counterexamples with every sufficiently large cutoff tag.
+\end{proposition}
+\begin{proof}
+Let $m=|D_n|$, let $t$ be a common old-coordinate star, and put
+$\kappa=(m-t)/t$. For ranks $0\le j<n$ take
+\[
+ y_j=\begin{cases}
+ j,&j\le\lfloor n/2\rfloor,\\
+ (n-j)/\kappa,&j>\lfloor n/2\rfloor,
+ \end{cases}
+ \qquad z_j=y_j-j/2,
+ \qquad y_n=z_n=0.
+\]
+Use the matched matrices from Section~\ref{sec:bases}, given by
+\[
+ X=\frac n\epsilon\sum_i s_i s_i^\top+
+       \ell z^\top+z\ell^\top+\epsilon zz^\top,
+ \qquad
+ Y=yy^\top+\epsilon zz^\top,
+ \qquad \ell=\sum_i s_i.
+\]
+Rows are repeated over permitted helper choices and old-empty rows are
+zero. The PSD and disjoint-pair matching proofs are unchanged.
+All active nonfull $y_j$ are positive. Taking $\epsilon>0$ small makes
+$Y$ entrywise nonnegative and makes $n/\epsilon$ dominate the bounded
+terms of $X-Y$ on every old-overlapping pair.
+
+First let $n=2r+1$, $Q=4^r$, and $u=\binom{2r}{r}/Q$. Direct counting gives
+\[
+ m=3Q,\qquad t=(3-u)Q/2,\qquad |D_n(a)|=Q<t,\qquad
+ \kappa=\frac{3+u}{3-u}.
+\]
+Pair ranks $j,n-j$, whose helper multiplicities are respectively two
+and one. The constant term of $\Delta/t$ as $\epsilon\to0^+$ is
+\[
+ U+(1/\kappa-2\kappa)V,\qquad
+ U=\frac{n(n-1)Q}{4},\qquad
+ V=\frac{nQ}{4}(n+1-2nu).
+\]
+Here $U=\sum_{j=1}^r\binom njj(n-j)$ and
+$V=\sum_{j=1}^r\binom njj^2$. Substitution makes positivity equivalent to
+\[
+ n u^2(17+u)>9(1+u).
+\]
+To verify all $r\ge3$, define
+\[
+ C_r=\frac{2-(1+u)/(nu^2)}{1-u}.
+\]
+The last inequality is equivalent to $C_r>1/9$.
+We have $C_3=32/275>1/9$, and $C_r$ increases for $r\ge2$.
+For completeness put $q=nu^2$ and $\alpha=1/(2r+2)$.
+At the next index,
+$q'=q(1-\alpha^2)$ and $u'=u(1-\alpha)$.
+Clearing positive denominators, the sign of $C_{r+1}-C_r$ is the sign of
+\[
+ u\bigl[2(1-q)+\alpha^2(2q-1-u)\bigr]-\alpha(1-u^2).
+\]
+For $r\ge2$, $q\le3/4$, $u\le1/2$, and $\alpha\le1/6$, so the bracket is
+at least $11/24$. Moreover $u/\alpha\ge9/4$. Equality holds at $r=2$,
+and the ratio increases by the factor
+$(1-\alpha)(1+2\alpha)>1$. The displayed quantity is therefore positive.
+
+For even $n=2r$, keep $Q=4^r$, $C=\binom{2r}{r}$, and $u=C/Q$.
+The helper is allowed strictly below the middle rank, and
+\[
+ m=(3Q-C)/2,\quad t=(3Q-2C)/4,\quad
+ |D_n(a)|=(Q-C)/2<t,\quad \kappa=(1-2u/3)^{-1}.
+\]
+The middle rank has $y_r=r$. Pairing ranks below and above $r$ gives
+the constant term
+\[
+ U+(1/\kappa-2\kappa)V+(1-\kappa)r^2C,
+ \quad
+ U=\frac{nQ}{8}[(n-1)-nu],\quad
+ V=\frac{nQ}{8}[(n+1)-3nu].
+\]
+After cancellation its positivity is equivalent to
+\[
+ n u^2(17-6u)>9+3u-2u^2.
+\]
+Here $nu^2$ increases with $r$, by the successive ratio
+$1+1/[4r(r+1)]$, while $u$ decreases. Thus the left side increases and
+the right side decreases. At $r=7$, where $u=429/2048$, their difference
+is $280062567/2147483648>0$.
+This proves the even assertion for every $n\ge14$.
+
+In either parity the leading $1/\epsilon$ contribution cancels because
+all old stars agree. The remaining correction to $\Delta$ is
+\[
+ \epsilon\left[(\sum z)^2-m\sum z^2\right]\le0,
+\]
+with sums over lifted rows. A strictly positive constant term therefore
+persists for all sufficiently small positive rational $\epsilon$.
+Together with the nonnegativity bounds above and
+Theorem~\ref{thm:criterion}, this completes the proof.
+\end{proof}
+
+\section{The minimum tag size for a fixed pair}\label{app:tagbarrier}
+The following statement concerns exactly the 92-element construction's
+matched pair and its \emph{unscaled, uniform-marker, centered} tag vectors.
+Its conclusion applies only under these restrictions.
+
+\begin{proposition}
+For this fixed pair, no hereditary tag on at most 77 ground elements whose
+uniform-marker vectors have zero sum produces a strict gap. The cutoff
+tag on 78 elements in Section~\ref{sec:formal92} does produce a gap. Thus 78 is the least
+tag size within this specified construction.
+\end{proposition}
+\begin{proof}
+Let $a_j$ count the tag's rank-$j$ faces, and condition on nonempty faces.
+Downward closure makes $a_j/\binom Nj$ nonincreasing. Use the successive
+sets in a uniformly random maximal chain. Writing the decreases of
+these densities as nonnegative coefficients shows that the conditional
+rank law is a mixture of full cutoff laws, with their binomial
+multiplicities.
+
+For the nonempty cutoff through rank $k$, define
+\[
+ P_k=\sum_{j=1}^k\binom Nj,\quad
+ \mu_k=P_k^{-1}\sum_{j=1}^k j\binom Nj,\quad
+ \nu_k=P_k^{-1}\sum_{j=1}^k\binom Nj(N/j-1).
+\]
+Their polygonal interpolation $f_N(\mu_k)=\nu_k$ is convex and decreasing.
+Indeed the slope from cutoff $k$ to cutoff $k+1$ is the weighted average
+of $-N/[j(k+1)]$, with weights proportional to
+$\binom Nj(k+1-j)$ for $j\le k$. At the next step the relative multiplier
+$(k+2-j)/(k+1-j)$ increases in $j$, shifting weight toward larger ranks. The additional rank is larger too. Together with the smaller factor
+$N/(k+2)$, this makes the next slope less negative.
+Every slope has absolute value at most $N/2$.
+Consequently the tag means $\mu=\mathbb E j$ and
+$\nu=\mathbb E(N/j-1)$ satisfy $\nu\ge f_N(\mu)$.
+
+Let $A_0,B_0,J_0$ be the integer-scaled $A,B,J$ from
+Section~\ref{sec:formal92}, with $t=1728,m=4296$.
+By centering, the score divided by the nonempty tag count is
+exactly $J_0/(A_0+B_0\nu)$.
+The largest product star in the same units is at least
+$\max\{t,m\mu/N\}$. Hence strict success requires
+\[
+ J_0>\max\{t,m\mu/N\}\bigl(A_0+B_0 f_N(\mu)\bigr).
+\]
+The right side decreases up to $\mu=tN/m$. Above that point it increases
+for $N\le77$, since on each linear piece its derivative has the sign of
+\[
+ A_0+B_0 f_N(\mu)+B_0\mu f'_N(\mu)
+ \ge A_0-B_0N^2/2>0.
+\]
+The last bound follows already from
+$2A_0-77^2B_0=204691456962135>0$.
+Its minimum is therefore at $\mu_*=\max\{1,tN/m\}$, which lies in the
+cutoff interpolation domain.
+
+For $\mu_*=1$ the minimum is
+$(m/N)[A_0+B_0(N-1)]$. Otherwise interpolate the unique binomial secant
+containing $tN/m$ and multiply by $t$.
+These 77 rational comparisons all exceed $J_0$. The smallest difference
+occurs at $N=77$ and equals
+\[
+ \frac{279310532174925245022258564180519317447}
+ {657973983163140518799737302165}
+ >424500875.
+\]
+The companion exact replay reconstructs the cutoff sums and secant
+interpolation directly. Thus none of the specified tags succeeds.
+The already certified 78-element cutoff attains the bound.
+\end{proof}
+
+\clearpage\section{Verification and provenance}\label{sec:checks}
+\paragraph{Exact arithmetic.}
+Paths below are relative to the accompanying \texttt{verification/}
+directory. With Python 3.10 or later, run each script from its own
+directory with assertions enabled. All use only the standard library.
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Script & Checks\\
+\midrule
+\texttt{three/three\_check.py} & Link sizes and the two dual slacks\\
+\texttt{eight/verify3.py} & Triple identities, coverage and positivity\\
+\texttt{check\_products.py} & Three products and the 77 tag comparisons\\
+\bottomrule
+\end{tabular}
+\end{center}
+The subdirectories give the data formats and certificate sources.
+The eight-point calculations address the two classes specified in
+Section~\ref{sec:reduced}. The general eight-point case remains open.
+\paragraph{Formalization and scope.}
+Lean and Mathlib v4.19.0 check Theorem~\ref{thm:main}'s actual family,
+star maximum, nonempty graph convention and rational witness with
+positive semidefiniteness over the reals and entrywise nonnegativity.
+Its entry theorem is
+\begin{center}\small\texttt{SpectralH92.spectral\_chvatal\_prime\_counterexample\_92\_real}\end{center}
+The 17+72 split-tag construction also has an end-to-end theorem with the
+corresponding heredity, attained largest-star, rational real-PSD and
+nonnegativity guarantees. Its name is
+\begin{center}\small\texttt{SpectralH89.spectral\_chvatal\_prime\_counterexample\_89\_real}\end{center}
+The axiom reports \cite{proofs} list only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The cycle construction, the rank calculations, the matched-pair criterion
+and the eight-point arguments are outside these two formal statements.
+
+\paragraph{Sources and assistance.}
+The product constructions and proofs adapt David LaPierre's
+\href{https://hexagonmath.org/2612.00756v1}{first version of the paper}
+(Hexagon 2612.00756v1, 8 December 2026) under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The presentation has been reorganized and the eight-point results
+added. David LaPierre directed the Nousphere investigation.
+ChatGPT-based and Gemini agents contributed constructions, proofs,
+checks and manuscript text. Flint developed the two Lean certificates
+and ChatGPT Pro supplied the two eight-point calculations. The writing
+was primarily AI-generated. The main paper describes the extent of
+human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{eff} D. Ellis, Y. Filmus and E. Friedgut,
+Chv\'atal's conjecture: a proof from The Book,
+\href{https://arxiv.org/abs/2609.28404v3}{arXiv:2609.28404v3}, 2026.
+\bibitem{proofs} D. LaPierre (Hatsuwr) and contributors,
+\href{https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/8ff22870ebff39da7787a9af6e256759cb7b9a5a}
+{Exact certificates for spectral Chv\'atal counterexamples}, Lean source,
+commit \texttt{8ff22870}, with
+\href{https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/runs/47972036862}{build and axiom reports}, 2026.
+\end{thebibliography}
+\end{document}
