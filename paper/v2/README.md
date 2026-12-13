@@ -2,7 +2,9 @@
 
 **David LaPierre · Version 2 · 13 December 2026**
 
-[Technical supplement](supplement.pdf) · [Supplement source](supplement.tex) · [Original Hexagon paper](https://hexagonmath.org/2612.00756v1)
+[Read the paper](main.pdf) · [Single-file LaTeX source](main.tex) · [Technical supplement](supplement.pdf) · [Supplement source](supplement.tex)
+
+[Immutable proof package cited in the paper](https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/0d257885099e856db1c8e9dad6220acc40c0fafa/paper/v2) · [Original Hexagon paper](https://hexagonmath.org/2612.00756v1)
 
 The two minimum ground sizes satisfy $8 \le n_H \le n_+ \le 21$. Two different 21-point families give the upper bounds. A single 22-point construction yields a strict nonnegative gap on every $n$ with $1 \le r \le n-22$, while including all subsets through size $r$ and none larger than $r+21$. Its certificate has rank at most 40. A related example omits exactly 1,303,170 subsets from the full cube, independent of $n \ge 22$.
 
@@ -26,6 +28,17 @@ Omit the worker option to run sequentially. The seven-point enumeration takes mo
 | How are the product constructions checked? | [Product checks](verification/check_products.py) for all three original examples and the fixed-pair tag bound in the technical supplement. |
 
 The original [Lean source](https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/8ff22870ebff39da7787a9af6e256759cb7b9a5a/lean) and [build reports](https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/runs/47972036862) concern only the 92-point and 89-point split-tag constructions. The other results use written proofs with finite checks where indicated. There is no claim of minimality, an exact theta optimum or a resolution of Conjecture I.
+
+## Build the manuscripts
+
+Each source is self-contained and uses pdfLaTeX. Compile twice to resolve the internal references. The paper has an inline bibliography and requires no external figures or bibliography file.
+
+```sh
+pdflatex main.tex
+pdflatex main.tex
+pdflatex supplement.tex
+pdflatex supplement.tex
+```
 
 ## Credits and reuse
 

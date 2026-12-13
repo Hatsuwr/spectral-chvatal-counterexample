@@ -1,0 +1,997 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to the spectral Chvatal conjecture H},
+ pdfauthor={David LaPierre},pdfsubject={Version 2, 13 December 2026},
+ pdfkeywords={hereditary families, disjointness graphs, weighted Hoffman, Lovasz theta}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\itshape Spectral Chv\'atal conjecture H\hfil
+    \normalfont\small David LaPierre}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\title{Counterexamples to the spectral Chv\'atal conjecture H}
+\author{David LaPierre\\
+\small ORCID \href{https://orcid.org/0009-0008-7307-922X}{0009-0008-7307-922X}}
+
+\date{Version 2 \(\cdot\) 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ellis, Filmus and Friedgut conjectured that the optimized weighted
+Hoffman bound equals the largest star size for the disjointness graph
+of every finite hereditary family. We give two counterexamples on 21
+ground elements. One has a rational Lov\'asz theta certificate exceeding
+the largest star by more than $0.27$. The other admits an entrywise
+nonnegative certificate, so Schrijver's $\vartheta'$ also fails to be
+tight. An exact enumeration excludes counterexamples on at most seven
+elements. Both minimum ground sizes therefore lie between 8 and 21.
+
+A separate 22-point construction shows that the gap persists when
+many lower layers are complete. For every $1\le r\le n-22$ we construct
+a downset containing all sets of size at most $r$ and no set larger
+than $r+21$, with a rational $\vartheta'$ certificate of rank at most
+40. Thus $r=\lfloor\alpha n\rfloor$ is possible for every fixed
+$0<\alpha<1$ and all sufficiently large $n$. A second construction
+omits only $1\,303\,170$ sets from the full Boolean lattice for each
+$n\ge22$.
+\end{abstract}
+
+\section{The two spectral bounds}\label{sec:intro}
+A \emph{downset} $\F\subseteq 2^{[n]}$ contains every subset of each of
+its members, which we call faces. Assume it has a nonempty face. Write
+$s_i=|\{F\in\F:i\in F\}|$ for a star size and $t=t(\F)=\max_i s_i$.
+The graph $G_+(\F)$ has the nonempty faces as vertices, with disjoint
+faces adjacent. Chv\'atal asked whether a largest star
+always has maximum size among intersecting subfamilies \cite{chvatal}.
+The theorem of Chang, Liu and Liu \cite{cll} and of
+Ellis, Filmus and Friedgut \cite{eff} gives $\alpha(G_+(\F))=t$.
+Keevash proved Kahn's stronger flow conjecture \cite{keevash}.
+
+Can one recover this equality by optimizing a spectral bound?
+Conjecture H of \cite[Section~5]{eff} proposes the weighted Hoffman
+bound. Optimizing it gives Lov\'asz's number \cite{lovasz}.
+With $J$ the all-ones matrix and $\langle\cdot,\cdot\rangle$ the trace
+inner product on real symmetric matrices, this number is
+\[
+ \vartheta(G)=\max\{\langle J,W\rangle: W\succeq0,\ \tr W=1,\
+ W_{uv}=0\text{ for }uv\in E(G)\}.
+\]
+Requiring $W$ to be entrywise nonnegative gives Schrijver's
+$\vartheta'$ \cite{schrijver}. A normalized outer product of a largest
+star indicator witnesses $t\le\vartheta'\le\vartheta$.
+Write $n_H$ and $n_{+}$ for the least numbers of ground elements
+admitting $\vartheta>t$ and $\vartheta'>t$, respectively.
+
+\begin{theorem}\label{thm:small}
+We have $8\le n_H\le n_{+}\le21$. The following rational certificates
+give strict lower bounds on the indicated objectives. Face counts
+include the empty set. Each disjointness graph has one fewer vertex.
+\begin{center}\normalfont\small
+\begin{tabular}{rrrrl}
+\toprule
+Ground size & Faces & Largest star & Score excess & Bound\\
+\midrule
+21 & $816\,274$ & $342\,601$ & $>27/100$ & $\vartheta$\\
+21 & $1\,372\,690$ & $620\,809$ & $>439/10^9$ & $\vartheta'$\\
+22 & $1\,303\,170$ & $520\,513$ & $>23/100$ & $\vartheta'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The two 21-point rows describe different families. The first has a
+larger margin and fewer vertices. Its displayed Gram matrix has negative
+entries. The second certifies both strict inequalities with one matrix.
+The exact minimum ground sizes and the theta optima of these examples remain undetermined.
+
+\paragraph{How dense can a counterexample be?}
+The 22-point example has a short proof and gives more than a single
+exception. Theorem~\ref{thm:near} shows that for every
+$1\le r\le n-22$ a family on $[n]$ can satisfy
+\[
+ \{F:|F|\le r\}\subseteq\F\subseteq\{F:|F|\le r+21\},
+ \qquad \vartheta'(G_+(\F))-t(\F)>\frac{23}{100}\binom{n-22}{r}.
+\]
+The certificate has rank at most 40. Thus every restriction to at most
+$r$ points can be a full power set while the spectral bound fails on
+the whole family. Corollary~\ref{cor:almostfull} gives a second example
+containing every set through size $n-19$ and missing a constant number
+of sets, independent of $n$.
+
+\paragraph{Outline and related work.}
+Section~\ref{sec:geometry} gives the 22-point construction.
+Section~\ref{sec:prime} reduces the ground size to 21 and gives
+examples containing all pairs for every $n\ge21$.
+Section~\ref{sec:lower} proves the lower bound and
+Section~\ref{sec:density} proves the density result.
+Appendix~\ref{app:balance} shows that all stars can be equal.
+The separate inertia conjecture, Conjecture I of \cite{eff}, remains
+outside these conclusions. Peng and Wu \cite{pw} give two infinite
+families with a tight inertia bound and a $\vartheta'$ gap that is a
+fixed positive proportion of the largest star.
+
+\paragraph{The loop convention.}
+We include a derivation of the equivalence in
+\cite[Section~5]{eff} to fix the normalization used in the lower bound.
+In Conjecture H the empty face is a universal vertex with a loop.
+Let $d=|\F|$ and extend any feasible $W$ by a zero row and column there.
+For a symmetric $H$ supported on disjoint pairs with $H\one=\one$,
+put $s=-\lambda_{\min}(H)\ge0$, using a nonempty vertex's zero diagonal.
+Splitting off the constant vector gives
+$H+sI-(1+s)J/d\succeq0$. Pairing with $W$ yields
+$\langle J,W\rangle\le ds/(1+s)$, since $\langle H,W\rangle=0$.
+
+Conversely, if $z=\vartheta(G_+)$, semidefinite duality gives a slack
+$C=zI-J+Y\succeq0$ on the nonempty faces, with $Y$ supported on disjoint
+pairs. The normalized identity is strictly feasible in the primal.
+Extend $C$ to $\widetilde C$ by adding to its Gram system the negative
+sum of the existing vectors at the empty face. Then
+$\widetilde C\one=0$. Since $z\le d-1$,
+\[
+ H=\frac{\widetilde C-zI+J}{d-z}
+\]
+is admissible and $\lambda_{\min}(H)\ge-z/(d-z)$. The optimized
+weighted Hoffman bound is therefore exactly $z$. In particular the
+enumeration for ordinary theta applies to Conjecture H itself.
+
+\section{Projection and incidence}\label{sec:geometry}
+Let $P_F$ be orthogonal projections in dimension $d$ with
+orthogonal ranges on disjoint faces and $P_\varnothing=0$. Write
+$K=\sum_{F\in\F}P_F$. The projection packing theorem of Ellis, Filmus
+and Friedgut \cite[Theorem~3]{eff} gives $\tr(K)/d\le t$. This bounds
+the average eigenvalue of $K$. Our examples exhibit a direction $h$
+in which the Rayleigh quotient exceeds $t$.
+
+Give each face $F$ a set of active coordinates $A_F$, with
+$A_\varnothing=\varnothing$ and disjoint faces having disjoint active sets. Write $E_F$ for their coordinate
+span in a diagonal metric $\langle x,y\rangle_w=\sum_j w_jx_jy_j$,
+$w_j>0$. Fix a vector $h$ (the handle) and put $\mathbf d=\one$.
+An old block of $v$ ground elements determines a rank $i$ for each
+face. Choose an integer $0\le f<v/2$ and project $h$ onto
+\begin{equation}\label{eq:spaces}
+ L_F=
+ \begin{cases}
+ E_F\cap \mathbf d^\perp & i\le f,\\
+ E_F & f<i<v-f,\\
+ E_F+\mathbb R \mathbf d & i\ge v-f .
+ \end{cases}
+\end{equation}
+Call the rows low, middle and high, respectively. If a high row is
+disjoint from another row, the latter is low. Thus disjoint faces
+have orthogonal spaces in every case. For $x_F=P_{L_F}h$, put
+$T=\sum_F\|x_F\|_w^2$ and $H_0=\|h\|_w^2$. Assuming $T>0$, we have
+\begin{equation}\label{eq:handle}
+ \frac{\|\sum_F x_F\|_w^2}{T}
+ \ge \frac{\langle h,\sum_F x_F\rangle_w^2}{H_0 T}
+ =\frac{T}{H_0}.
+\end{equation}
+Normalizing the Gram matrix by $T$ therefore gives a theta certificate.
+For $P_F=P_{L_F}$, the quantity $T/H_0$ is the Rayleigh quotient
+$\langle h,Kh\rangle_w/\langle h,h\rangle_w$.
+Conversely, given feasible Gram rows $v_F$ with sum $v\ne0$, take
+$P_F$ onto their individual spans and $h=v/\|v\|$. Then
+$\|v\|\le\sum_F\|v_F\|\|P_Fh\|\le(\sum_F\|P_Fh\|^2)^{1/2}$.
+Thus maximizing the top eigenvalue over all such projection systems
+gives ordinary theta.
+
+Here are formulas for checking the arithmetic. For a coordinate set
+$A$ let $w(A)=\sum_{j\in A}w_j$, $b(A)=\sum_{j\in A}w_jh_j$,
+$c(A)=b(A)/w(A)$ and $e(A)=\sum_{j\in A}w_jh_j^2$.
+A quotient with zero denominator in these formulas is zero. With
+$A=A_F$ the projection values and squared norms are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Row & On $A$ & Off $A$ & Squared norm\\
+\midrule
+Low & $h_j-c(A)$ & $0$ & $e(A)-b(A)^2/w(A)$\\
+Middle & $h_j$ & $0$ & $e(A)$\\
+High & $h_j$ & $c(A^c)$ & $e(A)+b(A^c)^2/w(A^c)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line follows by choosing a single constant for the inactive
+coordinates and matching the active coordinates exactly. For rational
+$h,w$ the Gram entries are rational.
+
+Let $d_j$ count how many faces activate coordinate $j$. Summing the
+last column and using $\sum_F e(A_F)=\sum_jd_jw_jh_j^2$ gives
+\begin{equation}\label{eq:gain}
+ T-tH_0=
+ \sum_{\rm high}\frac{b(A_F^c)^2}{w(A_F^c)}
+ -\sum_{\rm low}\frac{b(A_F)^2}{w(A_F)}
+ -\sum_j(t-d_j)w_jh_j^2 .
+\end{equation}
+The first term measures the gain from enlarging the high spaces.
+The second measures the cost of restricting the low spaces. Nearly
+equal activation counts keep the third term small.
+
+\begin{proposition}[Incidence correction]\label{prop:repair}
+For a positive semidefinite matrix $G$ vanishing on disjoint pairs put
+$\Phi_t(G)=\langle J,G\rangle-t\tr G$. Appending membership coordinates
+of weights $\rho_i\ge0$ preserves these conditions and changes $\Phi_t$ by
+\[
+                  -\sum_i\rho_i s_i(t-s_i).
+\]
+If all stars have size $t$, then $\vartheta>t$ if and only if
+$\vartheta'>t$.
+\end{proposition}
+\begin{proof}
+The column $\ind_{i\in F}$ has squared norm $s_i$ and column sum $s_i$.
+This proves the formula. Every negative entry indexes two faces with at
+least one common point. In the equal-star case a sufficiently large
+common weight makes all entries nonnegative while preserving
+$\Phi_t(G)>0$. Normalize by the new trace.
+\end{proof}
+
+\subsection{Four special points}
+Let $Z$ have four elements. Alongside their four ordinary membership
+coordinates use four more, activating the subset
+\[
+ V(B)=
+ \begin{cases}
+ \varnothing& |B|\le1,\\
+ B& |B|=2,\\
+ Z& |B|\ge3
+ \end{cases}
+ \quad\text{when the special part is }B=F\cap Z .
+\]
+The two copies have separate coordinates. Disjoint $B,B'$ give disjoint
+$V(B),V(B')$. Of the fourteen nonempty proper subsets, seven activate
+each particular coordinate in either copy. The point of the second copy
+is the identity
+\[
+               -\tfrac12|B|+\tfrac14|V(B)|=-\tfrac12
+                      \qquad(0<|B|<4).
+\]
+It allows the same contribution to $b(A)$ on all three special ranks,
+while the metric remains positive.
+
+In each of the next three constructions choose a downset $P$ on the
+$n-4$ nonspecial points. Take every nonspecial set when $B=\varnothing$,
+exactly the sets in $P$ when $0<|B|<4$, and none when $B=Z$. Then
+\begin{equation}\label{eq:fibres}
+ |\F|=2^{n-4}+14|P|,\quad
+ s_z=7|P|\ (z\in Z),\quad s_i=2^{n-5}+14s_i(P)\ (i\notin Z).
+\end{equation}
+When specifying cyclic orbits we encode a subset by $\sum_{i\in F}2^i$
+using labels starting at zero, and order orbits by their least mask.
+
+\subsection{A short nonnegative example on 22 points}\label{sec:short}
+Take 16 old and two passive points outside $Z$. In $P$ allow old
+rank $i\le7$ and at most one passive point. For one fixed passive
+singleton omit the first 290 cyclic orbits of old seven-sets.
+These deletions affect only maximal faces of $P$. As $\gcd(16,7)=1$,
+all 715 orbits have length 16, each contributing seven incidences
+per old point. Before the deletions a special star exceeds an old
+star by $4\,063$. Each deleted orbit reduces the former by $7\cdot16$
+and the latter by $14\cdot7$. Thus 290 deletions leave a difference
+of just three. This gives $|P|=74\,359$. By \eqref{eq:fibres}, the old
+stars have size $s=520\,510$, the passive stars have sizes
+$499\,734$ and $434\,774$, and the special stars attain $t=520\,513$.
+
+Use \eqref{eq:spaces} with $f=7$. In block order old, special,
+extra special, the per-coordinate data are
+\[
+    w=(78/16,49/200,1/200),\qquad
+    h=(a,-100/49,50),\qquad a=16/1170 .
+\]
+Passive points have no coordinates. At old rank $i$ and special rank
+$j$ the active counts are $(i,j,|V(B)|)$. For $j=0$ the multiplicity
+is $4\binom{16}i$. For $j=1,2,3$ and $i\le7$ it is
+$\binom4j(3\binom{16}i-4640\ind_{i=7})$. Using these multiplicities in
+\eqref{eq:gain} gives, to six decimal places,
+\[
+ T/H_0-t\ \simeq\ 25.649708-25.412282-0.000809=0.236617.
+\]
+The exact rational sum gives $T/H_0>t+2366/10^4$.
+The same multiplicities, weighted by the dimensions of the spaces in
+\eqref{eq:spaces}, give the comparison
+\[
+ \frac{\tr K}{24}=\frac{5\,725\,621}{12}<520\,513
+     <\frac{T}{H_0}\le\lambda_{\max}(K).
+\]
+
+\paragraph{Checking the signs.}
+Append old membership coordinates of weight $\rho=1/150$ each.
+Low rows with $j=0$ vanish. Otherwise $b(A)=i/15-1/2<0$,
+so the active low coordinates have weak signs $+,-,+$ by block.
+Indeed the weighted average is at least $-100/49$.
+A middle row has only positive active old entries. Against a high row
+a low row is orthogonal to its constant part, leaving a nonnegative
+contribution on the old overlap.
+
+For a high row of old rank $i$ the off-support constant is
+\[
+ c_i=\frac{(16-i)/15-1}{1+(78/16)(16-i)}<0,\qquad
+         (16-i)|c_i|\le(i-8)/9.
+\]
+Check $i=9$ directly. For $i\ge10$ the left side is less than
+$16/78<2/9$. Put $c_8=0$. Two rows of ranks $i,k\ge8$ share
+$\ell\ge i+k-16$ old points. The negative terms come only from
+old coordinates present in just one row. Their raw product is at least
+\[
+ \frac{78}{16}a\bigl(a\ell-(16-i)|c_i|-(16-k)|c_k|\bigr)
+ \ge \frac{\ell}{15}(a-1/9)>-\ell/150
+\]
+when $\ell>0$, and is nonnegative when $\ell=0$.
+The appended coordinates thus suffice. By \eqref{eq:handle} the score
+after correction is at least
+\[
+       \frac{T^2/H_0+16\rho s^2}{T+16\rho s}>t+23/100 .
+\]
+The last inequality follows by inserting the rank sum for $T$ and the squared handle norm $H_0$. An independent check in \texttt{check\_projections.py}
+also evaluates the corrected Gram by summing its columns.
+
+\section{Two downsets on 21 points}\label{sec:prime}
+
+\subsection{A signed certificate with a larger margin}\label{sec:signed}
+Use 13 old points, four auxiliary points and $Z$. For nonspecial parts
+$(I,U)$ write $i=|I|$, $u=|U|$. Let $P$ be the union of
+\[
+ \{i\le6,\ u\le2\},\quad \{i\le9,\ u=0\},\quad
+ \{I\in\mathcal C,\ u=0\},
+\]
+where $\mathcal C$ consists of the first 13 cyclic orbits of old
+ten-sets. Every proper subset of an added ten-set was already allowed.
+All 22 orbits have length 13. Hence $|\mathcal C|=169$ and each old
+point occurs 130 times. We obtain
+\[
+ |P|=11\sum_{i=0}^6\binom{13}i+\sum_{i=7}^9\binom{13}i+169
+       =48\,943 .
+\]
+Its old and auxiliary star sizes are $19\,787$ and $16\,384$.
+Equation~\eqref{eq:fibres} gives $816\,274$ faces and star sizes
+$342\,554$, $294\,912$, $342\,601$, respectively on the old,
+auxiliary and special blocks.
+
+Take $f=6$. In block order old, auxiliary, special, extra special, use
+\[
+ w=(90/13,11/4,81/400,19/400),\qquad
+ h=(23/2000,-7/2200,-994/405,494/95).
+\]
+Let $Q_{iuj}$ denote the squared norm in the projection table at counts
+$(i,u,j,|V(B)|)$, $j=|B|$. To make the numerical comparison explicit,
+let $p_{iu}$ count members of $P$ with ranks $(i,u)$, so
+$p_{10,0}=169$ and all other allowed counts are
+$\binom{13}i\binom4u$. Then
+\[
+ \frac{1}{H_0}\sum_{i=0}^{13}\sum_{u=0}^4
+ \left[\binom{13}i\binom4u Q_{iu0}
+       +p_{iu}\sum_{j=1}^3\binom4j Q_{iuj}\right]
+ >342\,601+\frac{27}{100}.
+\]
+Here and below the companion programs compare fractions before rounding.
+By \eqref{eq:handle} this proves the ordinary theta claim.
+
+For two faces of ranks $(6,1,0)$ and $(0,1,1)$ sharing the auxiliary
+point, the unnormalized product is $-544181679/85480780000$.
+Incidence correction on that point would be expensive because its
+star is small. We next arrange nearly equal stars on every point
+used in the geometry.
+
+\subsection{The nonnegative example}\label{sec:positive}
+Let $O=\{0,\ldots,10\}$, $Y=\{y_0,y_1,y_2\}$ and $D=\{d_0,d_1\}$
+be disjoint blocks. Add one passive point $p$ and the four special
+points $Z$. For a nonspecial set let $I$ be its old part in $O$,
+$M=O\setminus I$, and $i,j,k$ its sizes on $O,Y,D$.
+First form a family on the 17 nonspecial points by the following rules.
+\begin{itemize}
+\item For $i\le5$, allow $j+k\le4$.
+\item For $i\ge6$ and $k\le1$, allow $j=0$. Also allow $j\le2$
+when $p$ is absent.
+\item For $i\ge6$ and $k=2$, require $j=0$. Without $p$, allow
+$i\le7$ or any of
+\[
+ M\cap\{0,1\}\ne\varnothing,\qquad
+ \{2,3\}\subseteq M,\qquad M=\{4,5,6\}.
+\]
+With $p$, require $M$ to be one of
+$\{0,1,2,3,4\}$, $\{0,1,5,6,7\}$,
+$\{0,1,8,9,10\}$, $\{0,1,3,6,9\}$.
+\end{itemize}
+The last four choices occur at $i=6$. Removing an old point there
+returns to the first rule. In the exceptional case $M=\{4,5,6\}$,
+removing one old point gives $i=7$. The other downward steps follow
+directly from the inequalities.
+
+\paragraph{Balancing the stars.}
+Delete 284 maximal sets with $p$ present, $i=5$ and $j+k=4$.
+Here is a compact specification of the two lists of old parts.
+Use nine-bit masks on $2,\ldots,10$, with point 2 least significant.
+Let $\mathcal O(m)$ denote all cyclic left rotations of $m$ on nine bits.
+For each list sort the resulting old sets by increasing eleven-bit mask
+and start its index $r$ at zero.
+\begin{enumerate}
+\item For list $A$, adjoin $\{0,1\}$ to the sets in
+$\bigcup_{m\in\{7,11,13,73\}}\mathcal O(m)$. At entry $r$, delete
+the set with both $D$ points and $Y\setminus\{y_{r\bmod3}\}$.
+\item For list $B$, take all five-subsets on the nine points except
+the masks
+\[
+       62,\ 107,\ 143,\ 155,\ 199,\ 203,\ 279,\ 391,\ 403,\ 451 .
+\]
+Also include each of the following four-sets with either 0 or 1
+adjoined, making two old sets per four-set,
+\[
+ \bigcup_{m\in\{15,23,27,29,39,43,45\}}\mathcal O(m)
+          \ \cup\ \{204,408,305,99,198,396\}.
+\]
+At entry $r$, delete the set with all of $Y$ and just $d_{r\bmod2}$
+in $D$.
+\end{enumerate}
+The lists have lengths 30 and 254. The combined old incidences are
+\[
+ (99,99,131,130,137,137,136,138,138,137,138).
+\]
+No allowed set at $i\ge6$ containing $p$ has four auxiliary points,
+so these deletions preserve heredity. The resulting $P$ has $88\,687$
+members. Its first sixteen stars have size $39\,662$ and the passive
+star has size $34\,536$. Thus \eqref{eq:fibres} gives
+\[
+ |\F|=1\,372\,690,\qquad
+ (s_{O},s_Y,s_D,s_p,s_Z)=(620\,804,620\,804,620\,804,549\,040,620\,809),
+\]
+where each block entry is a per-point count. This compact choice of
+lists preserves the rank counts and degrees of the original construction.
+The supplement also checks the original lists separately.
+
+\paragraph{The rows.}
+Use $f=5$ and six coordinate groups. The table specifies per-coordinate
+metric weights $w_g$, products $w_gh_g$ and weights $R_g$ for an
+additional copy of each physical group except the passive point.
+All terminating decimals denote exact rationals.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Group & Size $N_g$ & $w_g$ & $w_gh_g$ & $10^6R_g$\\
+\midrule
+Old $2,\ldots,10$ &9& $66424/11000$ & $1068502/11000000$ & 10605\\
+Old $0,1$ &2& $63707/11000$ & $1061726/11000000$ & 10496\\
+$Y$ &3& $13545/3000$ & $-3807/300000$ &6875\\
+$D$ &2& $7256/2000$ & $-292/20000$ &7330\\
+$Z$ &4& $999760/4000000$ & $-497339/10^6$ &10000\\
+Extra $V(B)$ &4& $240/4000000$ & $247339/10^6$ &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start with the projection table. Only when $i=6$, $B=\varnothing$ and
+$j+k\in\{0,5\}$ make the following changes in units of $10^{-7}$.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+$j+k$ & Active old & Active auxiliary & All inactive\\
+\midrule
+0 & $-2721$ & $0$ & $+1889$\\
+5 & $-1648$ & $-2741$ & $+3783$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Leave the other rows unchanged. Append the membership coordinates of
+weights $R_g$ above. Their active values are 1 except when $i=0$ and
+$j+k=1$. In this case the unique auxiliary point gets the value in
+the appropriate row and column below.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+& $|B|=0$ & $|B|=1$ & $|B|=2$ & $|B|=3$\\
+\midrule
+$Y$ &1&1.1365&1.0841&1.0367\\
+$D$ &1&1.1483&1.0823&1.0240\\
+\bottomrule
+\end{tabular}
+\end{center}
+These changes leave every high row constant off its active set in the
+first six groups. The low rows in those groups still have weighted
+sum zero. The appended coordinates vanish off their own stars.
+Thus disjoint products remain zero. The resulting rational Gram $G$
+is positive semidefinite and has rank at most $24+20=44$.
+
+\paragraph{Finite verification.}
+We detail the reduction to small sums so the tiny strict inequality
+can be checked without numerical eigenvalues. Let $n_g$ be the number
+of active entries in group $g$. The six counts specify a row type,
+including the two adjustments above. Denote the common inactive value
+by $o$, the active value in group $g$ by $o+\delta_g$, and the appended
+active value by $r_g$ (zero if absent). For two rows use primes for
+the second row and let $\ell_g$ count their common active coordinates.
+The product is
+\begin{equation}\label{eq:overlap}
+ \sum_g w_g\bigl(N_goo'+n_g\delta_go'+n'_g\delta'_go\bigr)
+  +\sum_g \ell_g\bigl(w_g\delta_g\delta'_g+R_gr_gr'_g\bigr).
+\end{equation}
+Minimize each of the first four overlap terms at an endpoint of
+$[\max(0,n_g+n'_g-N_g),\min(n_g,n'_g)]$. This only enlarges the
+set of possible overlaps. For the last two groups use the distinct
+pairs $(|B\cap B'|,|V(B)\cap V(B')|)$ from the fifteen allowed
+special masks at the prescribed ranks. The minimum is zero over
+$1\,037\,686$ comparisons on unordered pairs of the $1\,164$ types,
+including equal types.
+
+For completeness, if a type occurs $m$ times and a particular
+coordinate of group $g$ is active $a$ times in it, its contributions
+to the two column sums are $mo+a\delta_g$ and $ar_g$. Its contribution
+to the trace is
+\[
+ w_g\bigl((m-a)o^2+a(o+\delta_g)^2\bigr)+R_gar_g^2 .
+\]
+Enumerate the $2^{17}$ nonspecial masks, checking membership in $P$
+and each one-point deletion. For every allowed special rank $b$ use
+multiplicity $\binom4b$. In either special group the active frequency
+within a type is $mn_g/4$ per coordinate. Keep the individual frequencies
+in the first four groups. Square each final column sum, weight it
+by the corresponding metric entry, and add to obtain $J_G=\langle J,G\rangle$.
+The exact comparisons in \texttt{check\_21.py} give
+\[
+       \tr G>0,\qquad
+       10^9(J_G-620\,809\tr G)>439\tr G.
+\]
+Consequently $G/\tr G$ proves the second row of Theorem~\ref{thm:small}.
+The empty face contributes a zero row throughout.
+
+\subsection{All larger ground sizes}\label{sec:larger}
+\begin{corollary}
+For every $n\ge21$ there is a $\vartheta'$ counterexample containing
+all pairs, with maximum face size at most 18 and certificate rank at
+most 44. For $n\ge24$ one can include all triples as well, with maximum
+face size at most 19 and the same rank bound.
+\end{corollary}
+\begin{proof}
+The nonnegative 21-point example contains all triples and has maximum
+face size 17. Indeed each member of $P$ has size at most 14, and
+all 17 nonspecial points occur together. The 22-point example contains all
+pairs, has maximum face size 18 and uses at most $24+16$ coordinates.
+For $k=n-21\ge2$ take the product of the 21-point example with the
+empty set and $k$ fresh singletons. Repeat the Gram rows over the new
+factor, dividing the Gram by $k+1$, and add all fresh pairs with zero
+rows. With $m=1\,372\,690$ and $t=620\,809$, the fresh stars have size
+$m+k-1<t(k+1)$, and the score is multiplied by $k+1$.
+
+For $k\ge3$ instead take all fresh sets of size at most two, a factor
+of size $M=1+k+\binom k2$, and add the fresh triples with zero rows.
+Every mixed triple is already present. The fresh stars have size
+$mk+\binom{k-1}2<tM$. Indeed $k/M\le3/7$ for $k\ge3$ and
+$3m/7+1<t$. Repetition preserves rank in both constructions.
+\end{proof}
+
+\section{Excluding gaps through seven points}\label{sec:lower}
+We prove the lower endpoint in Theorem~\ref{thm:small} by a finite
+calculation. We first explain why a small list of upper certificates
+suffices. The reductions apply to either relaxation separately.
+
+\subsection{Reducing a possible counterexample}\label{sec:reduced}
+Call a collection of pairwise disjoint nonempty faces a \emph{pack}.
+Partition the vertices of a disjointness graph into blocks with upper
+bounds $b_j$ for the chosen relaxation on their induced graphs. If the
+trace on block $j$ is $\tau_j$, its Gram sum has norm at most
+$\sqrt{b_j\tau_j}$. The triangle inequality followed by
+Cauchy--Schwarz bounds the full score by $\sum_j b_j$. A pack has bound
+one by orthogonality. We assign the empty graph bound zero.
+
+On a fixed $n$-element ground set, allow unused labels. If a gap exists,
+minimize $t$ among all gaps, then maximize $|\F|$ at this $t$.
+Let $S=\{i:s_i=t\}$ and $U=[n]\setminus S$. In this order of choices
+we have
+\begin{enumerate}
+\item $2^U\subseteq\F$, and in particular all labels are used.
+Indeed a minimal missing subset of $U$ could be added with a zero
+row without raising $t$.
+\item No two complementary faces are present. Remove all such pairs
+simultaneously. A surviving face cannot have a removed subset, since
+the complement of the face would then also belong to $\F$. The result
+is a downset. Each pair costs at most one in the spectral bound and
+lowers every star by one. A pair containing the empty face has just
+one graph vertex and obeys the same estimate. Any pair would contradict
+minimality of $t$. In particular $S\notin\F$ since $U\in\F$.
+\item No pack of maximal faces covers $S$. Deleting such a pack preserves
+heredity, lowers $t$ by one and costs at most one in the bound.
+\end{enumerate}
+
+\subsection{A complete check through seven points}
+\begin{theorem}\label{thm:seven}
+On at most seven ground elements, $\vartheta=\vartheta'=t$.
+\end{theorem}
+\begin{proof}
+It suffices to exclude an ordinary gap on seven labels, padding a
+smaller ground set with unused labels before the extremal choices.
+Distinguish a point of $S$ as the root. Write $A$ for the section
+avoiding it and $B$ for its link. Both are downsets on the remaining
+six labels. We have
+\[
+ B\subseteq A,\quad B\cap\{[6]\setminus X:X\in A\}=\varnothing,\qquad
+ t=|B|,\qquad |\{X\in B:i\notin X\}|\ge s_i(A).
+\]
+Equality in the last comparison is exactly a tie at $i$.
+
+Generate $A$ by starting at the empty family and adjoining one minimal
+missing face at a time, identifying families under permutations at each
+size. Removing a maximal face proves completeness by induction. For
+canonical labeling, sort labels by their incidences at each rank from
+two upward and then by total incidence. Minimize the family mask over
+permutations within identical signatures. A family mask has bit $x$
+set precisely when the set encoded by $x$ is present.
+
+Discard sections missing a singleton. Initially $L=\varnothing$ and
+$H$ consists of the members of $A$ whose complements are absent from
+$A$. Maintain $L\subseteq B\subseteq H$. Branch on the greatest mask
+in $H\setminus L$, excluding it from $H$ or including all its subsets
+in $L$. It is inclusion-maximal among undecided sets, and $L,H$ remain
+downsets. At each node use the following tests.
+\begin{itemize}
+\item Reject if fewer than $s_i(A)$ faces of $H$ avoid $i$ for any $i$.
+\item Let $T$ consist of the labels $i$ avoided by at most $s_i(A)$
+faces of $L$. Every nonroot tie must be in $T$. Reject if
+$[6]\setminus T\notin A$ or $T\in L$. The first test follows from
+$2^U\subseteq\F$, the second from $S\notin\F$.
+\end{itemize}
+At equality $L=H$, the nonroot ties are exactly $T$. Apply the maximal
+pack test by starting with the empty union and successively adjoining
+each maximal face to all previously attainable unions disjoint from it.
+Forget the root and identify isomorphic survivors. The executable proof
+in \texttt{seven/verify.py} gives the following counts.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Stage & Count\\
+\midrule
+Six-label sections up to relabeling & $16\,353$\\
+Nodes in the link search & $52\,413\,157$\\
+Leaves passing the root and tie tests & $817\,563$\\
+Leaves surviving the maximal pack test & $24\,301$\\
+Distinct families up to relabeling & $4\,074$\\
+\midrule
+Rational pack covers & $4\,057$\\
+Positive semidefinite dual slacks & $17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first kind of certificate the checker verifies nonnegative
+rational pack weights of total at most $t$ covering each vertex to
+weight at least one. For feasible Gram rows $v_F$, take a unit vector
+$h$ along their sum, unless that sum is zero. Set
+$g_F=|\langle h,v_F\rangle|^2/\|v_F\|^2$, taking zero for a zero row.
+Bessel's inequality gives $\sum_{F\in C}g_F\le1$ on every pack $C$.
+Thus $\|\sum_Fv_F\|^2\le\sum_Fg_F\le t$ by Cauchy--Schwarz and the
+cover. For the second kind, the checker reconstructs $tI-J+Y$ with
+$Y$ supported on disjoint pairs and verifies positive semidefiniteness
+by fraction-free symmetric elimination. A zero pivot requires its entire
+remaining column to vanish. Pairing with $W$ gives the claimed bound.
+
+The verifier regenerates both the sections and the surviving families.
+It checks equality of the set of canonical survivors and the set of
+verified certificates.
+This excludes every possible reduced gap.
+\end{proof}
+
+\paragraph{Why the dual slacks matter.}
+Consider the cutoff at size three on seven points, discussed in
+\cite[Section~5]{eff}. The largest star has size 22. Give the
+singletons, pairs and triples weights $0,1/4,1/2$, respectively.
+A pack contains at most two triples. With zero, one or two triples
+it has at most three, two or zero pairs, so its weight is at most
+one. The total weight is $21/4+35/2=91/4>22$. Thus no fractional
+pack cover of cost 22 exists. This family is among the 17 dual cases.
+
+\paragraph{The eight-point question.}
+The supplement \cite{proofs} shows that a gap on eight points would
+yield one with at least four tied largest stars. It also rules out
+every choice of triples above a complete set of pairs when there
+are no larger faces. These restrictions leave the general eight-point
+case open.
+
+\section{Complete lower layers at every density below one}\label{sec:density}
+
+A full copy of the 22-point cube contributes exactly its star size to
+the projection bound. We can therefore use full cubes to supply all
+the lower layers and obtain a strict gain from the last layer alone.
+
+\begin{theorem}\label{thm:near}
+For integers $1\le r\le n-22$ there is a downset $\F$ on $[n]$ with
+\[
+ \{F\subseteq[n]: |F|\le r\}\subseteq\F
+ \subseteq\{F\subseteq[n]: |F|\le r+21\}
+\]
+and a rational certificate of rank at most $40$ for
+\[
+ \vartheta'(G_+(\F))>t(\F)+\frac{23}{100}\binom{n-22}{r}.
+\]
+In particular, $r=\lfloor\alpha n\rfloor$ works for every fixed
+$0<\alpha<1$ and all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Let $\D$ be the family on $U$ from Section~\ref{sec:short}, with
+$|U|=22$, $m=|\D|=1\,303\,170$ and $t=t(\D)=520\,513$.
+Use its 24 projection coordinates on every subset $A$ of $U$.
+Write $x_A=P_{L_A}h$ and $p(A)=\|x_A\|_w^2/H_0$.
+Since $V(Z\setminus B)=Z\setminus V(B)$, complementary sets have
+complementary active coordinates. Their old ranks sum to 16.
+Thus \eqref{eq:spaces} gives $L_{U\setminus A}=L_A^\perp$,
+using $(E_A\cap\mathbf d^\perp)^\perp=E_A^\perp+\mathbb R\mathbf d$
+for the low rows. Consequently
+\[
+ p(A)+p(U\setminus A)=1,\qquad
+ \sum_{A\subseteq U}p(A)=2^{21},\qquad
+ \sum_{A\in\D}p(A)>t+0.2366 .
+\]
+The last estimate is the calculation in Section~\ref{sec:short}.
+
+\paragraph{The layers and stars.}
+Let $R=[n]\setminus U$, $N=|R|$ and $C=\binom Nr$.
+For $A\subseteq U$, $B\subseteq R$, put
+\[
+ A\cup B\in\F\quad\Longleftrightarrow\quad
+ |B|<r\quad\text{or}\quad (|B|=r\ \text{and}\ A\in\D).
+\]
+This is hereditary. A set of size at most $r$ with $|B|=r$ has
+$A=\varnothing\in\D$. The two cases give maximum sizes $r+21$
+and $r+18$, since $\D$ has maximum face size 18.
+
+Put $M_j(b)=\sum_{i=0}^j\binom bi$, zero for $j<0$.
+The largest star among the points of $U$ has size
+$S=2^{21}M_{r-1}(N)+tC$, and each of the 16 old stars has size
+$s=S-3C$. A point of $R$ has star size
+$S_R=2^{22}M_{r-2}(N-1)+m\binom{N-1}{r-1}$. Pascal's identity gives
+\[
+ S-S_R=(2^{21}-m)\binom{N-1}{r-1}+tC>0 .
+\]
+Thus $t(\F)=S$. Use the row $x_A$ at $A\cup B$ independently of $B$.
+Disjoint faces still have orthogonal rows. Their Gram matrix $G$
+has normalized trace
+\[
+ X=\frac{\tr G}{H_0}=2^{21}M_{r-1}(N)+C\sum_{A\in\D}p(A)
+ > S+0.2366C .
+\]
+
+\paragraph{Signs on the full cube.}
+We show that weight $1/150$ on each old membership coordinate
+still suffices for every pair of subsets of $U$.
+Write $i$ for the old rank, $B_0$ for the special part and
+$a=16/1170$. A low row with $B_0=\varnothing$ vanishes.
+Otherwise the numerator of its active mean is $i/15-1/2$ for
+$|B_0|=1,2,3$ and $i/15-1$ for $|B_0|=4$, both negative.
+Low and middle rows therefore have weak signs $+,-,+$ on the three
+blocks.
+
+For a high row put $u=16-i$. Its off-support constant $c$ is a
+weighted mean bounded below by $-100/49$. If $B_0\ne Z$, its numerator
+is $u/15-1$ for $B_0=\varnothing$ and $u/15-1/2$ otherwise, so $c<0$.
+If $B_0=Z$, then $c=a$ or the support is full and we take $c=0$.
+Subtracting $c\mathbf d$ thus gives the same signs $+,-,+$ and
+preserves products with low rows.
+
+It remains to compare two rows of old ranks $i,k\ge8$, taking $c=0$
+on middle rows. In the special blocks, products on jointly active or
+jointly inactive coordinates are nonnegative. For special parts
+$B_0,B_1$ the coordinates active only in the first row contribute
+\[
+ c_1\bigl(-|B_0\setminus B_1|/2+
+             |V(B_0)\setminus V(B_1)|/4\bigr)\ge0 ,
+\]
+where $c_1$ is the second row's constant. Indeed $V$ is monotone,
+and adding one point activates at most two extra coordinates.
+If $B_1=Z$ the expression vanishes. The reverse direction is identical.
+
+For $u>0$ on a high row, $c^-=\max(0,-c)$ is largest at
+$B_0=\varnothing$. For $0<|B_0|<4$ its numerator $1/2-u/15$
+is at most half of $1-u/15$, while its denominator is at least
+$78u/16+49/200>(78u/16+1)/2$.
+Thus $uc^-\le(i-8)/9$ by Section~\ref{sec:short}, also for $u=0$
+and for middle rows. Each negative old product has magnitude at most
+$a c^-$ before weighting, charged to the row with the negative entry.
+With old overlap $\ell\ge i+k-16$, the old contribution is at least
+\[
+ \frac{78}{16}a\left(a\ell-\frac{i+k-16}{9}\right)
+ \ge\frac{\ell}{15}(a-1/9)\ge-\ell/150 .
+\]
+This proves the required sign bound.
+
+\paragraph{The score.}
+The corrected Gram matrix $W$ is rational, positive semidefinite,
+entrywise nonnegative and zero on disjoint pairs. Its rank is at most
+$24+16$. Put $q=16/(150H_0)$. By \eqref{eq:handle},
+$\langle J,G\rangle\ge H_0X^2$. Since $s=S-3C<X$ and $H_0>54$,
+\[
+ \frac{\langle J,W\rangle}{\tr W}-S
+ \ge\frac{X(X-S)-3Cqs}{X+qs}
+ > C\,\frac{0.2366-3q}{1+q}>0.23C .
+\]
+Normalizing $W$ gives the certificate.
+\end{proof}
+
+\begin{corollary}\label{cor:almostfull}
+For every $n\ge22$ a downset on $[n]$ containing all sets through
+size $n-19$ omits just $1\,303\,170$ sets and admits a rational
+$\vartheta'$ certificate of rank at most $40$ with excess $>0.23$.
+\end{corollary}
+\begin{proof}
+Remove from $2^{[n]}$ the sets $[n]\setminus A$ for $A\in\D$.
+They form an upset and have size at least $n-18$. Put $b=2^{n-1}-m$.
+Each star on $U$ now has its size in $\D$ plus $b$, and every
+other star has size $b$. Using rows $x_{F\cap U}$, complementary
+projection values sum to one. Hence
+$X=2^{n-1}-\sum_{A\in\D}(1-p(A))=b+\sum_{A\in\D}p(A)$.
+The same sign and score estimates apply with $S=b+t$ and $C=1$.
+\end{proof}
+
+\begin{proposition}[Positive singleton rows]\label{prop:single}
+If $k$ singleton rows of a strict certificate have positive diagonal,
+its rank is at least $k+1$. For the families in
+Theorem~\ref{thm:near} and Corollary~\ref{cor:almostfull}, the minimum rank of a strict certificate with
+positive diagonal on every nonempty face lies between $n+1$ and
+$n+24$, also under entrywise nonnegativity.
+\end{proposition}
+\begin{proof}
+The nonzero singleton vectors are mutually orthogonal. In their
+normalized directions $e_i$, write
+$v_F=\sum_i a_{Fi}e_i+z_F$ with $z_F$ orthogonal to those directions.
+Disjointness forces $a_{Fi}=0$ for $i\notin F$. If the trace is one
+and $R=\sum_F\|z_F\|^2$, Cauchy--Schwarz on each star gives
+\[
+ \left\|\sum_Fv_F\right\|^2\le t(1-R)+|\F|R .
+\]
+Strictness requires $R>0$, proving the lower bound.
+
+In both constructions the certificate already contains incidence
+coordinates on the 16 old points. Add a sufficiently small positive
+rational multiple of the incidence Gram for the other $n-16$ points
+and normalize. Every nonempty face now has positive diagonal.
+Disjoint zeros and nonnegativity persist, and continuity preserves
+the strict gap. The rank is at most $40+(n-16)=n+24$.
+\end{proof}
+
+\paragraph{Open questions.}
+What are the least ground sizes $n_H$ and $n_+$, and do they coincide?
+For the dense examples, how small can the constant 21 in
+Theorem~\ref{thm:near} be made while keeping the certificate rank
+bounded independently of $r$ and $n$? The positive-diagonal requirement
+above explains why any such uniform rank bound must allow zero rows.
+
+\section{Verification and provenance}\label{sec:verification}
+\paragraph{Reproducibility.}
+The versioned archive \cite{proofs} contains the technical supplement,
+all finite certificate data and the verification programs. In its
+\texttt{paper/v2/verification} directory run
+\texttt{python run\_all.py} with Python 3.10 or later. Only the
+standard library is needed. All decisive comparisons use integers
+or rational numbers. In particular, \texttt{check\_full\_cube.py}
+also checks the full-cube sign argument on all $37\,128$ unordered
+pairs of old ranks and special masks, including equal types.
+The proofs for unbounded $n$ are mathematical arguments.
+
+\paragraph{Earlier results and formalization.}
+The \href{https://hexagonmath.org/2612.00756v1}{first version}
+gave a 92-point counterexample and two 89-point constructions.
+The supplement retains the product method and a criterion for a fixed
+pair of matrices to yield a gap. Lean 4.19.0 with Mathlib 4.19.0
+checks the 92-point and 89-point split-tag families, their attained
+maximum stars, and rational trace-one certificates with real positive
+semidefiniteness, entrywise nonnegativity, disjoint zeros and strict
+gaps. The original
+\href{https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/runs/47972036862}{build and axiom reports}
+and the entry theorems are identified in the supplement.
+The remaining results, including the 89-point cycle construction,
+the smaller examples, the exclusions and the density theorem, lie
+outside these two formal statements.
+
+\paragraph{Contributions.}
+David LaPierre directed the investigation on Nousphere. ChatGPT-based
+agents and Google Gemini agents contributed constructions,
+proofs, checks, formalizations and manuscript text. The project notes in
+\cite{proofs} detail these contributions. This revision adapts the
+original paper and project notes by David LaPierre (Hatsuwr) and
+contributors under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The text was primarily AI-generated. Human review of the project is
+partial. The new results have undergone AI-assisted review.
+
+\appendix
+\section{Equal stars on 36 points}\label{app:balance}
+The next example uses no virtual coordinates. It illustrates the
+zero cost of incidence correction in Proposition~\ref{prop:repair}.
+Split 36 points into 14 old and 22 cyclic tag points. For each old
+rank $i$, include all tags below the indicated cap and, at the cap,
+initial segments of the indicated numbers of orbits of each length.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Old rank & Cap & Length 22 & Length 11\\
+\midrule
+0--1 &12&20687&3\\
+2--3 &12&20687&1\\
+4--6 &12&20687&0\\
+7--12&8&13735&1\\
+13--14&8&13735&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lists decrease by inclusion. At either cap $b$, short words are
+exactly doubles of eleven-bit words and give $\binom{11}{b/2}/11$
+short orbits. The remaining $\binom{22}b-\binom{11}{b/2}$ words
+give full orbits. These counts suffice. Let $m_{ij}$ be $\binom{14}i$
+times the number of accepted tags of rank $j$ at rank $i$.
+Transitivity on each block gives
+\[
+ \sum m_{ij}=24\,586\,862\,915,\qquad
+ \sum m_{ij}i/14=\sum m_{ij}j/22=10\,300\,981\,212=t .
+\]
+
+Set $w=146431/10000$. In \eqref{eq:spaces} use $v=14$, $f=5$,
+metric entries $(w/14,1/22)$ and handle $(1239797/10^6,-w)$
+on the two blocks. Append old membership coordinates of weight
+$\rho=151w(1+w)/5000$. For a row of type $(i,j)$ write $a_g,b_g$
+for its on- and off-support values in block $g$ before correction.
+Set $k=(i,j)$, $N=(14,22)$ and let $w_g$ denote the two metric
+entries. Compute $T$ from the projection table and put
+\[
+ J_0=\sum_{g=1}^2\frac{w_g}{N_g}
+ \left(\sum_{i,j}m_{ij}\bigl[k_ga_g+(N_g-k_g)b_g\bigr]\right)^2 .
+\]
+Each column sum is constant within its block. Thus the two comparisons
+\[
+       T/H_0>t+20,\qquad
+       \frac{J_0+14\rho t^2}{T+14\rho t}>t+14
+\]
+are respectively the projection bound and the actual corrected score.
+For the sign test, the coefficient of the block overlap for two rows
+is $w_g(a_g-b_g)(a'_g-b'_g)$, increased by $\rho$ in the old block.
+Check the smaller endpoint value on the interval in
+Section~\ref{sec:positive}. There are 145 types with nonzero projected
+row, hence $21\,025$ ordered comparisons. All pass in
+\texttt{check\_projections.py}. A zero projected row pairs
+nonnegatively after incidence correction. Thus $\vartheta'>t+14$ even with all stars equal.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chvatal} V. Chv\'atal, Intersecting families of edges in hypergraphs
+having the hereditary property, in \emph{Hypergraph Seminar},
+Lecture Notes in Mathematics 411, Springer, 1974, 61--66,
+\href{https://doi.org/10.1007/BFb0066179}{doi:10.1007/BFb0066179}.
+\bibitem{cll} F. Chang, H. Liu and M. Liu,
+A proof of Chv\'atal's conjecture via a sharp correlation inequality,
+\href{https://arxiv.org/abs/2609.19123}{arXiv:2609.19123}, 2026.
+\bibitem{eff} D. Ellis, Y. Filmus and E. Friedgut,
+Chv\'atal's conjecture: a proof from The Book,
+\href{https://arxiv.org/abs/2609.28404v3}{arXiv:2609.28404v3}, 2026.
+\bibitem{lovasz} L. Lov\'asz, On the Shannon capacity of a graph,
+\emph{IEEE Transactions on Information Theory} 25 (1979), 1--7,
+\href{https://doi.org/10.1109/TIT.1979.1055985}{doi:10.1109/TIT.1979.1055985}.
+\bibitem{schrijver} A. Schrijver, A comparison of the Delsarte and Lov\'asz bounds,
+\emph{IEEE Transactions on Information Theory} 25 (1979), 425--429,
+\href{https://doi.org/10.1109/TIT.1979.1056072}{doi:10.1109/TIT.1979.1056072}.
+\bibitem{keevash} P. Keevash, On Kahn's flow conjecture,
+\href{https://arxiv.org/abs/2609.23595}{arXiv:2609.23595}, 2026.
+\bibitem{pw} Q. Peng and P. Wu,
+\href{https://hexagonmath.org/2612.01265v1}{Tight inertia bounds for downsets and a separation from the weighted Hoffman bound},
+Hexagon 2612.01265v1, 11 December 2026.
+\bibitem{proofs} D. LaPierre (Hatsuwr) and contributors,
+\href{https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/0d257885099e856db1c8e9dad6220acc40c0fafa/paper/v2}
+{Spectral Chv\'atal counterexamples: technical supplement, proof data
+and verification programs}, 2026. Repository
+\url{https://github.com/Hatsuwr/spectral-chvatal-counterexample},
+commit \texttt{0d257885099e}, directory \texttt{paper/v2}.
+\end{thebibliography}
+\end{document}

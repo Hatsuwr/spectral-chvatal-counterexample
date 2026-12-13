@@ -1,29 +1,24 @@
-# Exact certificates for spectral Chvátal counterexamples
+# Spectral Chvátal counterexamples
 
-This repository contains Lean formalizations of explicit certificates on 92 ground elements and on 89 ground elements with split tags, together with exact-arithmetic checks for these examples and related constructions.
+[Revised paper](paper/v2/main.pdf) · [LaTeX source](paper/v2/main.tex) · [Technical supplement](paper/v2/supplement.pdf) · [Exact checks](paper/v2/) · [Hexagon v1](https://hexagonmath.org/2612.00756v1)
 
-Published paper: [Hexagon 2612.00756v1](https://hexagonmath.org/2612.00756v1).
+David LaPierre (Hatsuwr) and contributors study **Conjecture H** in [Ellis, Filmus and Friedgut, Section 5](https://arxiv.org/html/2609.28404v3#S5). These examples show that the optimized weighted Hoffman bound and Schrijver’s theta-prime bound can both exceed the largest star of a hereditary family. The ordinary Chvátal theorem is unaffected. Conjecture I concerns a separate inertia bound.
 
-The target is **Conjecture H** in [Ellis, Filmus, and Friedgut, *Chvátal's conjecture: a proof from The Book*, Section 5](https://arxiv.org/html/2609.28404v3#S5): tightness of the optimized weighted Hoffman bound for disjointness graphs of hereditary families. The ordinary Chvátal theorem remains intact. This work does not resolve the separate inertia Conjecture I.
+## Current results
 
-## Smaller ground sets
-
-A new [small-ground follow-up](followup/small_ground/README.md) combines an
-exhaustive exact lower bound through six ground elements with independently
-audited constructions on 37 elements for Conjecture H and 42 elements for the
-nonnegative theta-prime gap:
-
-| Gap | Verified bounds on the minimum ground size |
+| Result | Scope |
 | --- | --- |
-| Optimized weighted Hoffman | $7 \le n_{\min,H} \le 37$ |
-| Schrijver theta-prime | $7 \le n_{\min,\vartheta'} \le 42$ |
+| $8 \le n_H \le n_+ \le 21$ | A complete exclusion through seven points and two distinct 21-point examples. Both minima remain open. |
+| Complete lower layers | For $1 \le r \le n-22$, a rank-at-most-40 nonnegative certificate with all sets through size $r$ and no sets above $r+21$. This allows every fixed density below one. |
+| Almost the full cube | For every $n \ge 22$, a downset omitting just 1,303,170 sets, with all sets through size $n-19$ present. |
 
-Neither minimum is determined. The 37-point witness has negative entries;
-only the 42-point witness also establishes the nonnegative gap. This follow-up
-uses written proofs and exact executable certificates. It is outside the
-original Hexagon v1 manuscript and both existing Lean theorems, and its replays
-are not run by the existing CI workflow. The older 92- and 89-point formal
-statements retain their scope below.
+Run the new exact checks from the repository root with Python 3.10 or newer.
+
+```sh
+python paper/v2/verification/run_all.py --workers 5
+```
+
+The [revision package](paper/v2/) includes all finite proof data and the [research credits](paper/v2/SOURCES.md). The new checks run separately from the original CI jobs. The [earlier small-ground follow-up](followup/small_ground/README.md) records the previous six-point exclusion and 37- and 42-point examples. The original formal statements retain their scope.
 
 ## Formal statements
 
@@ -43,7 +38,7 @@ These are strict feasible certificates for the theta and Schrijver theta-prime b
 
 Ground-element counts are not graph-vertex counts. The formalized 89-element family has two tag blocks of 36 elements. The cycle-tag family is separate. Compact formulas and finite sums avoid materializing the enormous product matrices.
 
-## Exact arithmetic
+## Original exact arithmetic
 
 Run from the repository root with Python 3.10 or newer. No third-party Python packages are required.
 
@@ -64,9 +59,9 @@ The programs reconstruct base families, coordinate stars, Gram-vector entries, t
 
 Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside both Lean theorems; the 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
 
-A separate [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the two Lean statements and the original manuscript; its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
+The earlier [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the two Lean statements and the original manuscript; its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
 
-The [quantitative near-half follow-up](followup/near_half_constants/README.md) makes the finite seed choice explicit: it gives a sufficient construction at density 49/100 and polynomial bounds on rank, additive face size, and the ground-size threshold as the density approaches one half. Its written proof and two local exact-arithmetic replays are outside the existing Lean statements and original CI workflow. These are sufficient construction costs, with no optimum or density-one-half endpoint claim.
+The earlier [quantitative near-half follow-up](followup/near_half_constants/README.md) makes the finite seed choice explicit: it gives a sufficient construction at density 49/100 and polynomial bounds on rank, additive face size, and the ground-size threshold as the density approaches one half. Its written proof and two local exact-arithmetic replays are outside the existing Lean statements and original CI workflow. These are sufficient construction costs, with no optimum or density-one-half endpoint claim.
 
 ## Lean reproduction
 

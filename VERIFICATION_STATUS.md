@@ -46,3 +46,7 @@ The [verification workflow](.github/workflows/verify.yml) runs the eight top-lev
 The weighted Hoffman implication, exact matrix ranks, cycle-tag construction, completion arguments, infinite families, positive boundary cases, and follow-up results have written proofs with exact arithmetic support where applicable. They are not additional Lean formalizations. No minimum ground size, classification of all counterexamples, or exact theta optimum is asserted.
 
 Human checking and understanding are partial. The AI contribution and review scope are stated in [PROVENANCE.md](PROVENANCE.md).
+
+## Version 2
+
+The [new checks](paper/v2/README.md) run with `python paper/v2/verification/run_all.py --workers 5`. The local exact replay checked the 21-, 22- and 36-point examples, all 37,128 full-cube type pairs, the complete seven-point enumeration and its 4,074 certificates, two restricted eight-point results and the original product checks. The full-cube lift and the nearly full family for general n are written proofs. These checks run separately from the original CI arithmetic and Lean jobs. The original CI workflow verifies the release manifest, including the revision files.

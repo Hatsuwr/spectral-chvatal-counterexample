@@ -38,3 +38,7 @@ arithmetic and Lean jobs; the release manifest still covers their file hashes.
 No additional formal proof or full human review is claimed. Detailed attribution
 and limited reader-note edits appear in its
 [SOURCE_PROVENANCE.json](followup/small_ground/SOURCE_PROVENANCE.json).
+
+## Revised paper
+
+The [revision](paper/v2/) includes the new manuscript, a technical supplement, exact checks and proof data. [Source notes](paper/v2/SOURCES.md) describe the original materials, AI contributions, data sources and the partial scope of human review. The paper cites the companion package at commit `0d257885099e856db1c8e9dad6220acc40c0fafa`. The revision preserves the two earlier Lean statements unchanged.
