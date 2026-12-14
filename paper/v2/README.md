@@ -27,7 +27,9 @@ Omit the worker option to run sequentially. The seven-point enumeration takes mo
 | What is known on eight points? | [Tied stars](verification/three/README.md) and [an arbitrary third layer over all pairs](verification/eight/README.md). Neither result settles the general case. |
 | How are the product constructions checked? | [Product checks](verification/check_products.py) for all three original examples and the fixed-pair tag bound in the technical supplement. |
 
-The original [Lean source](https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/8ff22870ebff39da7787a9af6e256759cb7b9a5a/lean) and [build reports](https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/runs/47972036862) concern only the 92-point and 89-point split-tag constructions. The other results use written proofs with finite checks where indicated. There is no claim of minimality, an exact theta optimum or a resolution of Conjecture I.
+The original [Lean source](https://github.com/Hatsuwr/spectral-chvatal-counterexample/tree/8ff22870ebff39da7787a9af6e256759cb7b9a5a/lean) and [build reports](https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/runs/47972036862) concern only the 92-point and 89-point split-tag constructions.
+
+After the manuscript was written, the [Lean project](../../lean/README.md) added a [formal proof](../../lean/Signed21Final.lean) of the signed 21-point example in §3.1, including the weighted Hoffman implication. The separate nonnegative example in §3.2 has a written proof and exact checks. There is no claim of minimality, an exact theta optimum or a resolution of Conjecture I.
 
 ## Build the manuscripts
 

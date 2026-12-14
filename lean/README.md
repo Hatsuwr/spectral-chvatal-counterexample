@@ -1,6 +1,22 @@
 # Lean proof project
 
-The two entry theorems are:
+## Signed 21-point example
+
+The ten `Signed21` modules formalize §3.1 of the [revised paper](../paper/v2/main.pdf). [Signed21Final.lean](Signed21Final.lean) contains two entry theorems.
+
+- `Signed21.spectral_chvatal_counterexample_21_real` proves heredity, the face count of 816,274 including the empty set, the attained largest star of 342,601 and a rational theta certificate on the nonempty faces. Over the reals the matrix is positive semidefinite, has trace one, vanishes on disjoint pairs and has total sum greater than 342,601.27.
+- `Signed21.weighted_hoffman_gap_21` includes the empty face with a loop. It proves the same strict lower bound on the Hoffman expression for every real symmetric matrix supported on disjoint pairs with row sums one.
+
+This formalization postdates the manuscript. The separate nonnegative 21-point construction in §3.2 remains outside these statements.
+
+### Reading the signed proof
+
+1. [Definitions](Signed21Defs.lean) and [cyclic orbits](Signed21Orbit.lean) specify the 13 old points, four auxiliary points and four special points. The extra four coordinates occur only in the vectors.
+2. [Counting](Signed21Counting.lean) computes layer multiplicities and individual star sizes. [Faces](Signed21Faces.lean) transfers the count to actual subsets of one ground set and removes the empty row.
+3. [Geometry](Signed21Geometry.lean) proves orthogonality for disjoint faces. [Arithmetic](Signed21Arithmetic.lean) proves the strict inequality by exact kernel reduction. [Gram](Signed21Gram.lean) constructs the normalized rational certificate and proves positivity over the reals.
+4. [Eigenvalues](Signed21Eigen.lean) uses Mathlib’s spectral theorem. [Hoffman](Signed21Hoffman.lean) removes the constant direction and pairs the resulting matrix with the certificate. [Final](Signed21Final.lean) combines these results for the explicit family.
+
+## Original product examples
 
 - `SpectralH92.spectral_chvatal_prime_counterexample_92_real` in `SpectralH92Prime.lean`.
 - `SpectralH89.spectral_chvatal_prime_counterexample_89_real` in `SpectralH89Final.lean`.
@@ -17,7 +33,7 @@ Use Lean 4.19.0 on `PATH`, directly or through elan, together with Git, Python 3
 bash ci/check.sh
 ```
 
-The checker verifies source hashes and dependency pins, obtains the matching Mathlib cache, confirms checked-out dependency revisions, compiles all 20 proof modules in a fresh temporary directory, and audits both final theorems. Each axiom report must contain exactly `propext`, `Classical.choice`, and `Quot.sound`. Logs are written to `build-logs/`.
+The checker verifies source hashes and dependency pins, obtains the matching Mathlib cache, confirms checked-out dependency revisions, compiles all 30 proof modules in a fresh temporary directory, and audits the four entry theorems. Each axiom report must contain exactly `propext`, `Classical.choice`, and `Quot.sound`. Logs are written to `build-logs/`.
 
 The exact revisions are recorded in `dependency-pins.json` and `lake-manifest.json`; `upstream-mathlib-manifest.json` records the source Mathlib release lockfile. Do not run `lake update` when reproducing these pinned sources.
 

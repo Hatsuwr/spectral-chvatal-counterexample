@@ -2,7 +2,16 @@
 
 ## Lean theorems
 
-The entry theorems are:
+### Signed 21-point construction
+
+The [two entry theorems](lean/Signed21Final.lean) added after version 2 concern the family in §3.1.
+
+- `Signed21.spectral_chvatal_counterexample_21_real` proves that the downset has 816,274 faces including the empty set, and that the largest star has size 342,601. The rational certificate on the nonempty faces has trace one, real positive semidefiniteness, zeros on disjoint pairs and total sum strictly greater than 342,601.27.
+- `Signed21.weighted_hoffman_gap_21` proves that every real symmetric matrix on all faces with row sums one and support on disjoint pairs gives a weighted Hoffman bound strictly greater than 342,601.27. This convention allows the loop at the empty face.
+
+The separate 21-point nonnegative example in §3.2 has a written proof and [exact arithmetic checks](paper/v2/verification/check_21.py).
+
+### Original product constructions
 
 - `SpectralH92.spectral_chvatal_prime_counterexample_92_real` in `lean/SpectralH92Prime.lean`.
 - `SpectralH89.spectral_chvatal_prime_counterexample_89_real` in `lean/SpectralH89Final.lean`.
@@ -11,7 +20,9 @@ Each theorem concerns the actual nonempty faces of an explicit hereditary family
 
 The 89-element formalization uses two tag halves of 36 elements. It is distinct from the 89-element cycle construction checked by the Python programs.
 
-The build uses Lean 4.19.0 and pinned Mathlib 4.19.0 dependencies. `lean/ci/check.sh` checks source hashes and dependency revisions, compiles all 20 proof modules in a fresh output directory, and requires both final axiom reports to contain exactly:
+### Reproduction
+
+The build uses Lean 4.19.0 and pinned Mathlib 4.19.0 dependencies. `lean/ci/check.sh` checks source hashes and dependency revisions and compiles all 30 proof modules in a fresh output directory. Each of the four entry theorems must report exactly these axioms.
 
 ```text
 propext, Classical.choice, Quot.sound
@@ -33,17 +44,17 @@ The verification programs use Python's standard-library integers and rational ar
 | `followup/full18_verify.py` | Checks 1,150 vertices of a specified cutoff-mixture reduction, including 45 rational tangent certificates using exact LDL factorization. This concerns only the fixed 15+74 centered uniform-marker construction, not all 89-element families or matrices. |
 | `followup/verify_91_full18.py` | Reconstructs the 91-element construction's base masks and integer vectors, cyclic-orbit availability, completed coordinate stars, and strict score after adjoining every subset of size at most 18. |
 
-These finite checks support written mathematical arguments. They do not numerically solve a semidefinite program, enumerate the full product matrices, or formalize the general reductions in Lean. The positive semidefinite construction is supplied by the Gram argument and is formally checked for the two Lean examples above.
+These finite checks support written mathematical arguments. They do not numerically solve a semidefinite program, enumerate the full product matrices, or formalize the general reductions in Lean. Lean verifies the Gram construction for the three families above.
 
 ## Build evidence
 
-The [verification workflow](.github/workflows/verify.yml) runs the eight top-level Python commands, including the nested full rank-18 replay, and a clean Lean build. Its logs and artifacts identify the exact source commit checked. A successful run applies to that commit; a later commit requires its own build result.
+The [verification workflow](.github/workflows/verify.yml) runs the eight top-level Python commands, including the nested full rank-18 replay, and a clean Lean build. The original public build reports cover only the 92-point and 89-point split-tag examples. For the signed example, distinguish a local build from a [GitHub Actions run](https://github.com/Hatsuwr/spectral-chvatal-counterexample/actions/workflows/verify.yml) on the revision being checked. Its Lean log should include both `Signed21` axiom reports.
 
 `RELEASE_SHA256SUMS` covers the release files, `lean/SHA256SUMS` covers the Lean modules and combined checker, and `SOURCE_PROVENANCE.json` records the verifier and certificate-data hashes. Generated reports and build logs are excluded from the source tree.
 
-## Results outside the two Lean theorems
+## Results outside the Lean theorems
 
-The weighted Hoffman implication, exact matrix ranks, cycle-tag construction, completion arguments, infinite families, positive boundary cases, and follow-up results have written proofs with exact arithmetic support where applicable. They are not additional Lean formalizations. No minimum ground size, classification of all counterexamples, or exact theta optimum is asserted.
+The weighted Hoffman implication for the original 92- and 89-point products, exact matrix ranks, cycle-tag construction, completion arguments, infinite families, positive boundary cases and follow-up results have written proofs with exact arithmetic support where applicable. No minimum ground size, classification of all counterexamples or exact theta optimum is asserted.
 
 Human checking and understanding are partial. The AI contribution and review scope are stated in [PROVENANCE.md](PROVENANCE.md).
 

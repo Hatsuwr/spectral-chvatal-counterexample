@@ -10,7 +10,7 @@ AI assistants substantially contributed to mathematical exploration, constructio
 
 ## Verification methods
 
-The two Lean entry theorems establish concrete rational certificates for the 92-element family and the 89-element split-tag family. Each covers the actual hereditary family, an attained maximum star, indexing by nonempty faces, real positive semidefiniteness, trace one, disjoint-pair zeros, nonnegative entries, and a strict objective gap.
+The original two Lean entry theorems establish concrete rational certificates for the 92-element family and the 89-element split-tag family. Each covers the actual hereditary family, an attained maximum star, indexing by nonempty faces, real positive semidefiniteness, trace one, disjoint-pair zeros, nonnegative entries, and a strict objective gap.
 
 The weighted Hoffman transfer and the other constructions and generalizations remain written mathematical arguments outside those two statements. Separate Python programs reconstruct finite counts, rational comparisons, and certificate data. Those checks do not determine the exact theta optimum or prove a globally minimal counterexample size.
 
@@ -42,3 +42,7 @@ and limited reader-note edits appear in its
 ## Revised paper
 
 The [revision](paper/v2/) includes the new manuscript, a technical supplement, exact checks and proof data. [Source notes](paper/v2/SOURCES.md) describe the original materials, AI contributions, data sources and the partial scope of human review. The paper cites the companion package at commit `0d257885099e856db1c8e9dad6220acc40c0fafa`. The revision preserves the two earlier Lean statements unchanged.
+
+## Lean work after version 2
+
+At David LaPierre’s request, Codex and subagents formalized the signed 21-point construction of §3.1, including its weighted Hoffman implication. ChatGPT Pro developed the example during the collaborative search. Tern supplied an arithmetic draft for earlier parameters. Flint’s work on the separate nonnegative example supplied a reference for Gram normalization. The [signed proof](lean/Signed21Final.lean) uses the parameters in the revised paper. The separate 21-point theta-prime certificate remains outside this formalization.

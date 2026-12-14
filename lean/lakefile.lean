@@ -29,5 +29,15 @@ lean_lib SpectralH92 where
     `SpectralH89Families,
     `SpectralH89Gram,
     `SpectralH89Harmonic,
-    `SpectralH89Final
+    `SpectralH89Final,
+    `Signed21Defs,
+    `Signed21Arithmetic,
+    `Signed21Orbit,
+    `Signed21Counting,
+    `Signed21Faces,
+    `Signed21Gram,
+    `Signed21Geometry,
+    `Signed21Eigen,
+    `Signed21Hoffman,
+    `Signed21Final
   ]

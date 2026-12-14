@@ -22,8 +22,8 @@ if [[ "${SPECTRALH92_SKIP_CACHE:-0}" != 1 ]]; then
 fi
 python3 ci/check_pins.py --checkouts
 
-# The combined checker compiles the 92/89 theorem modules
-# into a fresh temporary directory and prints both final axiom audits.
+# The combined checker compiles all 30 modules
+# into a fresh temporary directory and prints all four final axiom audits.
 lake env bash ./check.sh 2>&1 | tee build-logs/kernel-check.txt
 python3 ci/check_pins.py --checkouts
 python3 - <<'PY'
@@ -32,9 +32,11 @@ log = Path("build-logs/kernel-check.txt").read_text()
 for theorem in (
     "SpectralH92.spectral_chvatal_prime_counterexample_92_real",
     "SpectralH89.spectral_chvatal_prime_counterexample_89_real",
+    "Signed21.spectral_chvatal_counterexample_21_real",
+    "Signed21.weighted_hoffman_gap_21",
 ):
     expected = f"'{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]"
     if expected not in log:
         raise SystemExit(f"Expected axiom audit missing for {theorem}; inspect kernel-check.txt")
-print("Both final theorems compiled; expected standard axiom sets confirmed")
+print("All four entry theorems compiled with the expected standard axioms")
 PY

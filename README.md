@@ -18,25 +18,20 @@ Run the new exact checks from the repository root with Python 3.10 or newer.
 python paper/v2/verification/run_all.py --workers 5
 ```
 
-The [revision package](paper/v2/) includes all finite proof data and the [research credits](paper/v2/SOURCES.md). The new checks run separately from the original CI jobs. The [earlier small-ground follow-up](followup/small_ground/README.md) records the previous six-point exclusion and 37- and 42-point examples. The original formal statements retain their scope.
+The [revision package](paper/v2/) includes all finite proof data and the [research credits](paper/v2/SOURCES.md). The new checks run separately from the original CI jobs. The [earlier small-ground follow-up](followup/small_ground/README.md) records the previous six-point exclusion and 37- and 42-point examples.
 
 ## Formal statements
 
+After version 2 was written, the Lean project added a proof of the **signed 21-point example** in §3.1. The family has 816,274 faces including the empty set. Its largest star has size 342,601. The proof gives a rational Lovász theta certificate and shows directly that every admissible weighted Hoffman matrix gives a bound strictly above 342,601.27.
+
 | Entry theorem | Source |
 | --- | --- |
+| Signed21.spectral_chvatal_counterexample_21_real | [Signed21Final.lean](lean/Signed21Final.lean) |
+| Signed21.weighted_hoffman_gap_21 | [Signed21Final.lean](lean/Signed21Final.lean) |
 | SpectralH92.spectral_chvatal_prime_counterexample_92_real | [SpectralH92Prime.lean](lean/SpectralH92Prime.lean) |
 | SpectralH89.spectral_chvatal_prime_counterexample_89_real | [SpectralH89Final.lean](lean/SpectralH89Final.lean) |
 
-Each theorem verifies:
-
-- The concrete family is hereditary, with graph vertices exactly its nonempty faces.
-- Every coordinate star is at most the stated maximum, and a coordinate attains it.
-- A rational matrix on those vertices is positive semidefinite over the reals, has trace one, and vanishes on disjoint pairs.
-- Its entries are nonnegative, and their total sum is strictly larger than the largest star.
-
-These are strict feasible certificates for the theta and Schrijver theta-prime bounds. They do not compute an exact optimum. The **weighted Hoffman implication is a separate written argument**, outside these Lean statements.
-
-Ground-element counts are not graph-vertex counts. The formalized 89-element family has two tag blocks of 36 elements. The cycle-tag family is separate. Compact formulas and finite sums avoid materializing the enormous product matrices.
+For all three families, Lean checks heredity, the attained largest star and a rational matrix on the nonempty faces. Its real interpretation is positive semidefinite, has trace one, vanishes on disjoint pairs and has total sum above the largest star. The 92-point and 89-point split-tag proofs also establish entrywise nonnegativity, giving Schrijver theta-prime certificates. The separate nonnegative 21-point construction in §3.2 and the 89-point cycle construction have written proofs and exact arithmetic checks. See the [verification scope](VERIFICATION_STATUS.md).
 
 ## Original exact arithmetic
 
@@ -57,9 +52,9 @@ The final command also runs the restricted full-18 verifier, so these eight entr
 
 The programs reconstruct base families, coordinate stars, Gram-vector entries, tag counts, and strict gap comparisons. They also check specified completion constructions and finite certificates supporting written arguments. Finite checks do not replace proofs of infinite statements.
 
-Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside both Lean theorems; the 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
+Follow-ups include a full-18 completion on 91 ground elements, smaller bases, and restricted optimality or obstruction certificates. These are outside the Lean theorems. The 91-element follow-up is also outside the main manuscript. Detailed scope appears in [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) and the [follow-up documentation](verification/followup/README.md).
 
-The earlier [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the two Lean statements and the original manuscript; its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
+The earlier [dense-layer follow-up](followup/dense_layers/README.md) contains the full proofs for rank-157 completions and every fixed skeleton density below one half, plus two independent exact-arithmetic replays of the numerical constants. It is outside the Lean statements and the original manuscript. Its replays run separately from the existing CI workflow. The follow-up declares its own prose and code licenses.
 
 The earlier [quantitative near-half follow-up](followup/near_half_constants/README.md) makes the finite seed choice explicit: it gives a sufficient construction at density 49/100 and polynomial bounds on rank, additive face size, and the ground-size threshold as the density approaches one half. Its written proof and two local exact-arithmetic replays are outside the existing Lean statements and original CI workflow. These are sufficient construction costs, with no optimum or density-one-half endpoint claim.
 
@@ -77,7 +72,7 @@ With the pinned Lean release available on PATH, plus Git, Python 3, and Bash:
 bash lean/ci/check.sh
 ~~~
 
-The checker verifies source hashes and dependency pins, obtains the matching Mathlib cache, compiles both developments in a fresh temporary directory, and checks both final axiom reports:
+The checker verifies source hashes and dependency pins, obtains the matching Mathlib cache and compiles all three developments in a fresh temporary directory. Each of the four entry theorems must report exactly these axioms.
 
 ~~~text
 propext, Classical.choice, Quot.sound
@@ -91,7 +86,7 @@ The [workflow](.github/workflows/verify.yml) has separate exact-arithmetic and L
 
 ## Scope and provenance
 
-The cycle examples, weighted Hoffman transfer, exact matrix ranks, infinite families, completion arguments, and positive boundary cases have written proofs outside the two concrete Lean theorems. The arithmetic programs verify their stated finite calculations. The small-ground follow-up gives rigorous size bounds but determines neither minimum. No complete-classification or exact-theta-optimum claim is made.
+The weighted Hoffman implication for the two original product examples, cycle examples, exact matrix ranks, infinite families, completion arguments and positive boundary cases have written proofs outside the Lean theorems. The arithmetic programs verify their stated finite calculations. Neither minimum ground size nor an exact theta optimum is claimed.
 
 The work used substantial AI assistance. Human checking and understanding are declared **partial**. See [PROVENANCE.md](PROVENANCE.md).
 
